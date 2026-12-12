@@ -59,14 +59,14 @@ export const openPositions = [
     id: "mern-developer",
     code: "ROLE 02",
     icon: "💻",
-    title: "Full-Stack Developer (MERN)",
+    title: "MERN Full-Stack Intern",
     department: "Technology Team",
     location: "Krishnagiri (On-site)",
-    type: "Full-Time",
-    experience: "Freshers with Strong Fundamentals & Experienced",
-    tagline: "Build modern, scalable and responsive web applications.",
+    type: "Internship (On-site)",
+    experience: "Interns / Students & Fresh Graduates",
+    tagline: "Learn, build, and ship modern full-stack web applications with our tech team.",
     description:
-      "We are looking for passionate developers who can build modern, scalable, and lightning-fast web applications, conversion funnels, and internal SaaS tools for growing businesses.",
+      "We are looking for passionate MERN Full-Stack Interns ready to gain hands-on experience building modern, scalable web applications, conversion funnels, and custom SaaS tools alongside our developers.",
     responsibilities: [
       "Develop responsive, mobile-first web applications and landing page funnels.",
       "Build polished frontend interfaces using React.js and modern UI ecosystems.",
@@ -149,6 +149,9 @@ export default function Careers({ setPage }) {
     email: "",
     phone: "",
     location: "",
+    applicantType: "Graduate",
+    collegeOrDegree: "",
+    internshipDuration: "3 Months",
     experience: "Fresher",
     portfolioUrl: "",
     expectedSalary: "",
@@ -231,6 +234,10 @@ export default function Careers({ setPage }) {
   const handleOpenApply = (role) => {
     setDetailRole(null); // close detail modal if open
     setApplyRole(role);
+    setFormData((prev) => ({
+      ...prev,
+      applicantType: role.id === "mern-developer" ? "Intern" : "Graduate",
+    }));
     setFormStatus("idle");
     setErrorMessage("");
     setResumeError("");
@@ -325,14 +332,23 @@ export default function Careers({ setPage }) {
     const currentRole = applyRole || openPositions[0];
     const appId = `RWM-${Date.now().toString().slice(-6)}`;
 
+    const isIntern = formData.applicantType === "Intern";
+    const resolvedExperience = isIntern
+      ? `Intern (${formData.internshipDuration || "3 Months"}${formData.collegeOrDegree ? ` · ${formData.collegeOrDegree}` : ""})`
+      : formData.experience;
+    const resolvedSalary = isIntern ? "Internship (Not Applicable)" : (formData.expectedSalary || "Negotiable");
+
     // Build role specifics string
-    let roleSpecificNotes = "";
+    let roleSpecificNotes = `Applicant Type: ${formData.applicantType}`;
+    if (isIntern && formData.collegeOrDegree) {
+      roleSpecificNotes += ` | Education: ${formData.collegeOrDegree} (${formData.internshipDuration})`;
+    }
     if (currentRole.id === "video-editor") {
-      roleSpecificNotes = `Editing Softwares: ${formData.videoSoftwares.join(", ") || "None"} | Video Samples: ${formData.videoSampleLinks || "Not provided"}`;
+      roleSpecificNotes += ` | Editing Softwares: ${formData.videoSoftwares.join(", ") || "None"} | Video Samples: ${formData.videoSampleLinks || "Not provided"}`;
     } else if (currentRole.id === "mern-developer") {
-      roleSpecificNotes = `GitHub: ${formData.githubUrl || "Not provided"} | Tech Stack: ${formData.techStack.join(", ")} | Live Project: ${formData.liveProjectUrl || "None"}`;
+      roleSpecificNotes += ` | GitHub: ${formData.githubUrl || "Not provided"} | Tech Stack: ${formData.techStack.join(", ")} | Live Project: ${formData.liveProjectUrl || "None"}`;
     } else if (currentRole.id === "content-creator") {
-      roleSpecificNotes = `Instagram: ${formData.instagramHandle || "Not provided"} | Languages: ${formData.languages.join(", ")} | Writing Samples: ${formData.writingSampleLink || "None"}`;
+      roleSpecificNotes += ` | Instagram: ${formData.instagramHandle || "Not provided"} | Languages: ${formData.languages.join(", ")} | Writing Samples: ${formData.writingSampleLink || "None"}`;
     }
 
     setFormStatus("submitting");
@@ -342,14 +358,14 @@ export default function Careers({ setPage }) {
 [RISE WITH MEDIA CAREERS APPLICATION]
 Application ID: ${appId}
 Position: ${currentRole.title} (${currentRole.department})
+Applying As: ${formData.applicantType}
 Name: ${formData.fullName}
 Email: ${formData.email}
 Phone: ${formData.phone}
 Location: ${formData.location || "Krishnagiri / Nearby"}
-Experience Level: ${formData.experience}
-Notice Period: ${formData.noticePeriod}
-Expected Salary: ${formData.expectedSalary || "Negotiable"}
-Portfolio / Profile: ${formData.portfolioUrl || "Not provided"}
+Experience Level: ${resolvedExperience}
+Joining Availability: ${formData.noticePeriod}
+${isIntern ? "" : `Expected Salary: ${resolvedSalary}\n`}Portfolio / Profile: ${formData.portfolioUrl || "Not provided"}
 ${roleSpecificNotes}
 Resume: ${resumeFile ? `${resumeFile.name} (${Math.round(resumeFile.size / 1024)} KB)` : "Shared via URL or Pending"}
 Why Join RWM: ${formData.whyJoin || "None provided"}
@@ -360,7 +376,7 @@ Sent via: risewithmedia.com/careers
       user_name: formData.fullName,
       user_email: formData.email,
       phone: formData.phone,
-      company: `Job Application: ${currentRole.title} (${appId})`,
+      company: `Job Application: ${currentRole.title} - ${formData.applicantType} (${appId})`,
       message: applicationSummary,
     };
 
@@ -375,13 +391,13 @@ Sent via: risewithmedia.com/careers
           const webhookPayload = {
             appId,
             timestamp: new Date().toISOString(),
-            role: currentRole.title,
+            role: `${currentRole.title} (${formData.applicantType})`,
             fullName: formData.fullName,
             email: formData.email,
             phone: formData.phone,
             location: formData.location,
-            experience: formData.experience,
-            expectedSalary: formData.expectedSalary || "Negotiable",
+            experience: resolvedExperience,
+            expectedSalary: resolvedSalary,
             noticePeriod: formData.noticePeriod,
             portfolioUrl: formData.portfolioUrl || "",
             roleSpecificNotes,
@@ -442,6 +458,9 @@ Sent via: risewithmedia.com/careers
       email: "",
       phone: "",
       location: "",
+      applicantType: applyRole?.id === "mern-developer" ? "Intern" : "Graduate",
+      collegeOrDegree: "",
+      internshipDuration: "3 Months",
       experience: "Fresher",
       portfolioUrl: "",
       expectedSalary: "",
@@ -989,41 +1008,121 @@ Sent via: risewithmedia.com/careers
                       </div>
                     </div>
 
-                    {/* Experience & Notice Period */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <div>
-                        <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
-                          Experience Level *
-                        </label>
-                        <select
-                          value={formData.experience}
-                          onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4] bg-white cursor-pointer"
-                        >
-                          <option value="Fresher">Fresher / Graduate</option>
-                          <option value="Less than 1 Year">Less than 1 Year</option>
-                          <option value="1–2 Years">1–2 Years</option>
-                          <option value="2+ Years">2+ Years</option>
-                          <option value="3+ Years Senior">3+ Years (Senior)</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
-                          Notice Period / Joining *
-                        </label>
-                        <select
-                          value={formData.noticePeriod}
-                          onChange={(e) => setFormData({ ...formData, noticePeriod: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4] bg-white cursor-pointer"
-                        >
-                          <option value="Immediate">Immediate Joiner</option>
-                          <option value="15 Days">Within 15 Days</option>
-                          <option value="1 Month">1 Month Notice</option>
-                          <option value="2 Months+">2 Months+</option>
-                        </select>
+                    {/* Applying As: Intern / Graduate Selector */}
+                    <div>
+                      <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1.5 font-['Outfit']">
+                        Applying As *
+                      </label>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {[
+                          { value: "Intern", title: "Intern", sub: "Student / Fresher Internship" },
+                          { value: "Graduate", title: "Graduate", sub: "Graduate / Experienced Role" },
+                        ].map((option) => {
+                          const isSelected = formData.applicantType === option.value;
+                          return (
+                            <button
+                              key={option.value}
+                              type="button"
+                              onClick={() => setFormData({ ...formData, applicantType: option.value })}
+                              className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                                isSelected
+                                  ? "border-[#12b7d4] bg-[#12b7d4]/10 text-black shadow-2xs"
+                                  : "border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-300"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-black uppercase tracking-wider font-['Outfit']">
+                                  {option.title}
+                                </span>
+                                {isSelected && <span className="text-[11px] font-black text-[#087f94]">● Selected</span>}
+                              </div>
+                              <span className="text-[11px] text-neutral-500 block mt-0.5">{option.sub}</span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
+
+                    {/* Conditional Fields: Intern vs Graduate */}
+                    {formData.applicantType === "Intern" ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                          <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
+                            College / Degree &amp; Year
+                          </label>
+                          <input
+                            type="text"
+                            value={formData.collegeOrDegree}
+                            onChange={(e) => setFormData({ ...formData, collegeOrDegree: e.target.value })}
+                            placeholder="e.g. B.E CSE / Final Year"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4]"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
+                            Internship Duration *
+                          </label>
+                          <select
+                            value={formData.internshipDuration}
+                            onChange={(e) => setFormData({ ...formData, internshipDuration: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4] bg-white cursor-pointer"
+                          >
+                            <option value="2 Months">2 Months</option>
+                            <option value="3 Months">3 Months</option>
+                            <option value="6 Months">6 Months</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
+                            Joining Availability *
+                          </label>
+                          <select
+                            value={formData.noticePeriod}
+                            onChange={(e) => setFormData({ ...formData, noticePeriod: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4] bg-white cursor-pointer"
+                          >
+                            <option value="Immediate">Immediate Joiner</option>
+                            <option value="15 Days">Within 15 Days</option>
+                            <option value="1 Month">After Exams / 1 Month</option>
+                          </select>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                          <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
+                            Experience Level *
+                          </label>
+                          <select
+                            value={formData.experience}
+                            onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4] bg-white cursor-pointer"
+                          >
+                            <option value="Fresher">Fresher / Recent Graduate</option>
+                            <option value="Less than 1 Year">Less than 1 Year</option>
+                            <option value="1–2 Years">1–2 Years</option>
+                            <option value="2+ Years">2+ Years</option>
+                            <option value="3+ Years Senior">3+ Years (Senior)</option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
+                            Notice Period / Joining *
+                          </label>
+                          <select
+                            value={formData.noticePeriod}
+                            onChange={(e) => setFormData({ ...formData, noticePeriod: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4] bg-white cursor-pointer"
+                          >
+                            <option value="Immediate">Immediate Joiner</option>
+                            <option value="15 Days">Within 15 Days</option>
+                            <option value="1 Month">1 Month Notice</option>
+                            <option value="2 Months+">2 Months+</option>
+                          </select>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Portfolio / GitHub / Website Link */}
                     <div>
@@ -1218,20 +1317,22 @@ Sent via: risewithmedia.com/careers
                       )}
                     </div>
 
-                    {/* Expected Salary & Why Join */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <div>
-                        <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
-                          Expected Salary (Monthly / LPA)
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.expectedSalary}
-                          onChange={(e) => setFormData({ ...formData, expectedSalary: e.target.value })}
-                          placeholder="e.g. ₹20,000/mo or Negotiable"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4]"
-                        />
-                      </div>
+                    {/* Expected Salary (Graduates only) & Why Join */}
+                    <div className={`grid grid-cols-1 ${formData.applicantType === "Graduate" ? "sm:grid-cols-2" : ""} gap-3.5`}>
+                      {formData.applicantType === "Graduate" && (
+                        <div>
+                          <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
+                            Expected Salary (Monthly / LPA)
+                          </label>
+                          <input
+                            type="text"
+                            value={formData.expectedSalary}
+                            onChange={(e) => setFormData({ ...formData, expectedSalary: e.target.value })}
+                            placeholder="e.g. ₹20,000/mo or Negotiable"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 focus:outline-none focus:border-[#12b7d4]"
+                          />
+                        </div>
+                      )}
                       <div>
                         <label className="block text-xs font-black uppercase tracking-wider text-neutral-700 mb-1 font-['Outfit']">
                           Why Join RiseWithMedia?

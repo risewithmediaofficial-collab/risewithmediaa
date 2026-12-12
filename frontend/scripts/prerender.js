@@ -86,16 +86,16 @@ const routes = [
   },
   {
     route: 'careers',
-    title: 'Careers & Job Openings in Krishnagiri & Hosur | Rise With Media',
-    description: 'Join Rise With Media in Krishnagiri, Tamil Nadu. We are hiring passionate Video Editors, MERN Stack Full-Stack Developers, and Content Creators. Freshers and experienced candidates can apply.',
+    title: 'Careers & Internships in Krishnagiri & Hosur | Rise With Media',
+    description: 'Join Rise With Media in Krishnagiri, Tamil Nadu. We are hiring Video Editors, MERN Full-Stack Interns, and Content Creators. Students, freshers, and graduates can apply.',
     canonical: 'https://risewithmedia.com/careers',
-    keywords: 'careers Rise With Media, video editor jobs Krishnagiri, MERN stack developer jobs Tamil Nadu, content creator jobs Hosur, digital marketing careers Krishnagiri, fresher developer jobs Hosur',
+    keywords: 'careers Rise With Media, video editor jobs Krishnagiri, MERN full stack intern Krishnagiri, MERN internship Tamil Nadu, content creator jobs Hosur, digital marketing careers Krishnagiri',
     h1: 'Careers at Rise With Media — Build Something Extraordinary',
     tagline: 'Join a High-Energy Creative and Technology Team in Krishnagiri & Hosur',
-    bodyText: 'We are hiring passionate Video Editors, Full-Stack MERN Developers, and Content Creators. Discover open roles, real brand projects, hands-on growth, and apply directly online.',
+    bodyText: 'We are hiring passionate Video Editors, MERN Full-Stack Interns, and Content Creators. Discover open roles, real brand projects, hands-on growth, and apply directly online.',
     highlights: [
       'Role 01: Video Editor (Instagram Reels, YouTube & Viral Ads)',
-      'Role 02: Full-Stack Developer (MERN Stack, React & Cloud APIs)',
+      'Role 02: MERN Full-Stack Intern (React, Node.js, Express & MongoDB)',
       'Role 03: Content Creator (Trend Strategy, Scripting & Reels)',
       'Culture: Creative Autonomy, Hands-On Mentorship & Fast Career Growth'
     ]
