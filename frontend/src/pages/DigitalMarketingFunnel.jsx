@@ -138,7 +138,6 @@ export default function DigitalMarketingFunnel({ setPage }) {
           {/* RIGHT COLUMN: Pure Interactive 6-Stage Tapered Funnel Shape */}
           <div className="lg:col-span-7 flex flex-col items-center justify-center py-2 sm:py-4">
             <span className="hidden lg:block text-[11px] font-semibold tracking-wider text-neutral-400 mb-3 text-center">
-              Click or Hover Any Funnel Stage
             </span>
 
             <div className="w-full flex flex-col items-center gap-2">
@@ -150,16 +149,14 @@ export default function DigitalMarketingFunnel({ setPage }) {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     onMouseEnter={() => setActiveIndex(idx)}
-                    className={`${stage.widthClass} group relative cursor-pointer transition-all duration-200 focus:outline-none ${
-                      isActive ? "scale-[1.02] z-10" : "opacity-92 hover:opacity-100 hover:scale-[1.01]"
-                    }`}
+                    className={`${stage.widthClass} group relative cursor-pointer transition-all duration-200 focus:outline-none ${isActive ? "scale-[1.02] z-10" : "opacity-92 hover:opacity-100 hover:scale-[1.01]"
+                      }`}
                   >
                     <div
-                      className={`relative bg-gradient-to-b ${stage.gradient} text-white rounded-b-[20px] rounded-t-[8px] px-4 sm:px-6 py-2 sm:py-2.5 shadow-sm border-t border-white/40 transition-shadow ${
-                        isActive
+                      className={`relative bg-gradient-to-b ${stage.gradient} text-white rounded-b-[20px] rounded-t-[8px] px-4 sm:px-6 py-2 sm:py-2.5 shadow-sm border-t border-white/40 transition-shadow ${isActive
                           ? "ring-2 ring-[#12b7d4] ring-offset-2 shadow-[0_10px_24px_rgba(18,183,212,0.25)]"
                           : ""
-                      }`}
+                        }`}
                       style={{
                         clipPath: "polygon(0% 0%, 100% 0%, 96% 100%, 4% 100%)",
                       }}
