@@ -16,23 +16,6 @@ import campaign1 from "../assets/clientcampaign/1.png";
 import campaign2 from "../assets/clientcampaign/2.png";
 import campaign3 from "../assets/clientcampaign/3.png";
 
-function WebsiteIcon({ type }) {
-  const paths = {
-    dining: <><path d="M8 3v8M5 3v5a3 3 0 0 0 6 0V3M8 11v10M16 3v18M16 3c3 2 4 5 4 9h-4" /></>,
-    industry: <><path d="M3 21V9l6 3V8l6 4V5h6v16H3Z" /><path d="M7 17h2m3 0h2m3 0h2" /></>,
-    education: <><path d="m3 10 9-5 9 5-9 5-9-5Z" /><path d="M7 12v5c3 2 7 2 10 0v-5M21 10v6" /></>,
-    property: <><path d="m3 11 9-8 9 8v10H3V11Z" /><path d="M9 21v-7h6v7" /></>,
-    commerce: <><path d="M4 7h16l-1 14H5L4 7Z" /><path d="M8 7a4 4 0 0 1 8 0" /></>,
-    legal: <><path d="M12 3v18M5 6h14M7 6l-4 7h8L7 6Zm10 0-4 7h8l-4-7ZM8 21h8" /></>,
-    food: <><path d="M12 3c5 0 9 4 9 9s-4 9-9 9-9-4-9-9" /><path d="M3 3v8a3 3 0 0 0 6 0V3M6 3v18" /></>,
-    signage: <><path d="M5 3h14v12H5zM9 15v6m6-6v6M7 21h10" /></>,
-    fashion: <><path d="m8 4 4 3 4-3 5 5-3 3-2-2v11H8V10l-2 2-3-3 5-5Z" /></>,
-    music: <><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></>,
-    auto: <><path d="M5 17h14v-5l-2-5H7L5 12v5Z" /><circle cx="7.5" cy="17" r="2" /><circle cx="16.5" cy="17" r="2" /></>,
-  };
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type] || paths.commerce}</svg>;
-}
-
 const clientWebsites = [
   {
     id: "arunamcatering",
@@ -42,77 +25,57 @@ const clientWebsites = [
     category: "Catering & Event Dining",
     tag: "Hospitality & Food",
     description: "Premium wedding and event catering platform with interactive menu previews and fast booking inquiry funnels.",
-    icon: "dining",
+    image: "/clinet websites images/Arunam.png",
   },
   {
     id: "atrosindia",
     name: "Atros India",
     url: "https://atrosindia.com",
     domain: "atrosindia.com",
-    category: "Industrial Manufacturing",
-    tag: "B2B & Engineering",
-    description: "High-precision fabrication and engineering portal engineered for global export inquiries and industrial specs.",
-    icon: "industry",
-  },
-  {
-    id: "futurekidsambur",
-    name: "Future Kids Ambur",
-    url: "https://futurekidsambur.com",
-    domain: "futurekidsambur.com",
-    category: "School & Holistic Academy",
-    tag: "Education Portal",
-    description: "Modern educational institution portal featuring digital admissions, campus highlights, and parent communication.",
-    icon: "education",
-  },
-  {
-    id: "thenisaisweets",
-    name: "Thenisai Sweets",
-    url: "https://thenisaisweets.com",
-    domain: "thenisaisweets.com",
-    category: "Traditional Sweets & Bakery",
-    tag: "Sweets & Confectionery",
-    description: "Artisanal South Indian sweets, festive gift hampers, and online storefront built for seamless orders.",
-    icon: "food",
+    category: "Water Purification Systems",
+    tag: "B2B & Industrial",
+    description: "High-precision commercial and industrial water purification engineering portal built for domestic and export inquiries.",
+    image: "/clinet websites images/atros.png",
   },
   {
     id: "chocodor",
     name: "Choco D'or",
     url: "https://chocodor.in",
     domain: "chocodor.in",
-    category: "Artisanal Chocolates & Gifting",
-    tag: "Confectionery Brand",
-    description: "Signature chocolate & gourmet gifting storefront featuring curated collections, festive boxes, and fast checkout flows.",
-    icon: "food",
+    category: "Cafe, Confectionery & Loyalty",
+    tag: "Food & Rewards",
+    description: "Signature chocolate, waffles, brownies, and loyalty rewards ordering storefront crafted for instant online orders.",
+    image: "/clinet websites images/chocodor.png",
   },
   {
-    id: "skydemac",
-    name: "Sky Demac",
-    url: "https://skydemac.com",
-    domain: "skydemac.com",
-    category: "Automotive Detailing & Care",
-    tag: "Automotive Studio",
-    description: "Modern automotive detailing & multi-brand service portal engineered for service bookings and regional studio showcases.",
-    icon: "auto",
+    id: "futurekidsambur",
+    name: "Future Kids Ambur",
+    url: "https://futurekidsambur.com",
+    domain: "futurekidsambur.com",
+    category: "Kindergarten & Play School",
+    tag: "Early Education",
+    description: "Warm, engaging early-learning kindergarten portal featuring digital admissions and parent highlights.",
+    image: "/clinet websites images/future kids.png",
   },
   {
-    id: "killisbird",
-    name: "Killis Bird",
-    url: "https://killisbird.com",
-    domain: "killisbird.com",
-    category: "Engineering & Manufacturing",
-    tag: "Industrial Engineering",
-    description: "High-precision industrial engineering & manufacturing web presence built to showcase products and capture B2B inquiries.",
-    icon: "industry",
+    id: "futureschoolambur",
+    name: "Future School Ambur",
+    url: "https://futureschoolambur.com",
+    domain: "futureschoolambur.com",
+    category: "CBSE Senior Secondary School",
+    tag: "Education Campus",
+    description: "Complete CBSE senior secondary institution portal featuring online admissions, curriculum, mandatory disclosure, and events.",
+    image: "/clinet websites images/Future school.png",
   },
   {
     id: "gyestraders",
     name: "GYES Traders",
     url: "https://gyestraders.com",
     domain: "gyestraders.com",
-    category: "Commercial Distribution",
-    tag: "Wholesale & Hardware",
-    description: "B2B commercial hardware & building materials catalog platform with instant WhatsApp bulk quote routing.",
-    icon: "commerce",
+    category: "Organic Oils & Natural Store",
+    tag: "Organic E-Commerce",
+    description: "D2C organic cold-pressed oils, bilona ghee, and natural grocery storefront with direct WhatsApp order routing.",
+    image: "/clinet websites images/gyes traders.png",
   },
   {
     id: "hsiehhsuindia",
@@ -121,8 +84,18 @@ const clientWebsites = [
     domain: "hsiehhsuindia.com",
     category: "Industrial Machinery",
     tag: "Manufacturing Leader",
-    description: "World-class industrial web experience for a global machinery manufacturer, delivering +240% qualified international inquiries.",
-    icon: "industry",
+    description: "World-class industrial web experience for a global corrugation machinery manufacturer, delivering +240% qualified inquiries.",
+    image: "/clinet websites images/hseishsu.png",
+  },
+  {
+    id: "killisbird",
+    name: "Killis Bird",
+    url: "https://killisbird.com",
+    domain: "killisbird.com",
+    category: "Engineering & Innovation",
+    tag: "Industrial B2B",
+    description: "Precision-engineered industrial manufacturing web platform built to showcase innovations and capture B2B quote requests.",
+    image: "/clinet websites images/killis birds.png",
   },
   {
     id: "myhosurproperty",
@@ -132,17 +105,17 @@ const clientWebsites = [
     category: "Hyperlocal Property Search",
     tag: "Real Estate Portal",
     description: "Fast, search-driven real estate platform for residential plots, villas, and commercial property listings in Hosur.",
-    icon: "property",
+    image: "/clinet websites images/my hosur property.png",
   },
   {
     id: "richifoodproducts",
     name: "Richi Food Products",
     url: "https://richifoodproducts.com",
     domain: "richifoodproducts.com",
-    category: "FMCG & Confectionery",
+    category: "FMCG & Beverages",
     tag: "Food & Retail Brand",
-    description: "Vibrant packaged food brand platform highlighting product catalogs, retail reach, and direct distributor partnerships.",
-    icon: "food",
+    description: "Vibrant packaged beverage & CILO Juice brand platform highlighting product lines and direct dealership inquiries.",
+    image: "/clinet websites images/Richi.png",
   },
   {
     id: "royalsignsnetwork",
@@ -151,28 +124,48 @@ const clientWebsites = [
     domain: "royalsignsnetwork.com",
     category: "Architectural Signage",
     tag: "Outdoor Branding",
-    description: "Architectural signage and commercial branding showcase featuring LED signboards, ACP cladding, and outdoor installs.",
-    icon: "signage",
+    description: "Architectural signage and commercial branding showcase featuring 4,317+ installed signages and custom studio visuals.",
+    image: "/clinet websites images/royal signs.png",
   },
   {
     id: "sanjaysaiassociates",
     name: "Sanjay Sai Associates",
     url: "https://sanjaysaiassociates.com",
     domain: "sanjaysaiassociates.com",
-    category: "Legal & Corporate Advisory",
-    tag: "Consulting & Law",
-    description: "High-trust corporate legal & financial advisory platform featuring practice breakdowns and confidential consultation bookings.",
-    icon: "legal",
+    category: "Global Manpower Consultancy",
+    tag: "Enterprise Staffing",
+    description: "Government-licensed overseas manpower consultancy platform connecting skilled professionals with global opportunities.",
+    image: "/clinet websites images/sky demac.png",
+  },
+  {
+    id: "skydemac",
+    name: "Sky Demac",
+    url: "https://skydemac.com",
+    domain: "skydemac.com",
+    category: "Automotive Detailing & Care",
+    tag: "Automotive Studio",
+    description: "Modern automotive detailing & 9H ceramic coating studio web portal engineered for interactive showcasing and service bookings.",
+    image: "/clinet websites images/skey demac.png",
+  },
+  {
+    id: "thenisaisweets",
+    name: "Thenisai Sweets",
+    url: "https://thenisaisweets.com",
+    domain: "thenisaisweets.com",
+    category: "Traditional Sweets & Palkova",
+    tag: "Sweets & Confectionery",
+    description: "Artisanal South Indian pure cow milk palkova, festive gift boxes, and pre-order pickup storefront built for seamless orders.",
+    image: "/clinet websites images/thenisai.png",
   },
   {
     id: "valsii",
     name: "Valsii",
     url: "https://valsii.com",
     domain: "valsii.com",
-    category: "Fashion & Lifestyle",
-    tag: "E-Commerce",
-    description: "Boutique fashion apparel and lifestyle storefront crafted with mobile-first browsing, lookbook galleries, and fast checkout UX.",
-    icon: "fashion",
+    category: "Bilingual Agro & Lifestyle",
+    tag: "E-Commerce & Brand",
+    description: "Bilingual Tamil-heritage brand & e-commerce storefront crafted with mobile-first browsing and fast checkout UX.",
+    image: "/clinet websites images/valsii.png",
   },
 ];
 
@@ -245,8 +238,8 @@ export default function Works({ setPage }) {
 
     if (diff === 1) {
       return {
-        x: isMobile ? 320 : 440,
-        rotateY: isMobile ? -28 : -35,
+        x: isMobile ? 325 : 465,
+        rotateY: isMobile ? -28 : -34,
         scale: isMobile ? 0.88 : 0.9,
         opacity: isMobile ? 0.75 : 0.95,
         zIndex: 20,
@@ -257,8 +250,8 @@ export default function Works({ setPage }) {
 
     if (diff === 2) {
       return {
-        x: isMobile ? 500 : 750,
-        rotateY: isMobile ? -38 : -45,
+        x: isMobile ? 515 : 790,
+        rotateY: isMobile ? -38 : -44,
         scale: isMobile ? 0.78 : 0.8,
         opacity: isMobile ? 0.25 : 0.75,
         zIndex: 10,
@@ -269,7 +262,7 @@ export default function Works({ setPage }) {
 
     if (diff === 3) {
       return {
-        x: isMobile ? 650 : 1020,
+        x: isMobile ? 660 : 1060,
         rotateY: -54,
         scale: 0.7,
         opacity: isMobile ? 0 : 0.45,
@@ -380,23 +373,11 @@ export default function Works({ setPage }) {
               <span className="tag-bubble-cyan mb-4 w-fit">
                 Client Showcase
               </span>
-              <div className="relative inline-block">
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-bold tracking-tight text-[#000000] leading-[0.98] font-['Outfit']">
-                  Client<br />
-                  Websites<br />
-                  <span className="text-[#12b7d4]">Live</span>
-                </h2>
-
-                {/* Tilted Sticker Button matching Home page "Results Speak Louder" */}
-                <motion.div
-                  whileHover={{ scale: 1.08, rotate: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                  className="hidden sm:block absolute left-6 sm:left-10 top-[48%] -rotate-[5deg] bg-white text-black border-2 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold font-['Outfit'] shadow-[4px_4px_0px_rgba(0,0,0,1)] select-none z-20 pointer-events-none"
-                >
-                  Client Websites
-                </motion.div>
-              </div>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-bold tracking-tight text-[#000000] leading-[0.98] font-['Outfit']">
+                Client<br />
+                Websites<br />
+                <span className="text-[#12b7d4]">Live</span>
+              </h2>
 
               <p className="font-['Manrope'] font-medium text-base sm:text-lg text-[#555555] mt-5 mb-2">
                 Crafted for speed, organic search, and high-conversion funnels.
@@ -477,11 +458,11 @@ export default function Works({ setPage }) {
                           setActiveSlide(idx);
                         }
                       }}
-                      className={`absolute left-0 top-1/2 -translate-y-1/2 w-[280px] sm:w-[330px] lg:w-[360px] xl:w-[380px] h-[410px] sm:h-[450px] lg:h-[480px] xl:h-[500px] rounded-[28px] bg-[#141414] text-white overflow-hidden shadow-2xl select-none flex flex-col border border-neutral-800 ${isCurrent ? "cursor-default" : "cursor-pointer hover:border-[#12b7d4]/60"
+                      className={`absolute left-0 top-1/2 -translate-y-1/2 w-[290px] sm:w-[355px] lg:w-[400px] xl:w-[425px] h-[410px] sm:h-[445px] lg:h-[470px] xl:h-[485px] rounded-[28px] bg-[#141414] text-white overflow-hidden shadow-2xl select-none flex flex-col border border-neutral-800 ${isCurrent ? "cursor-default" : "cursor-pointer hover:border-[#12b7d4]/60"
                         }`}
                     >
                       {/* Card Top Image with Browser Mockup Header */}
-                      <div className="relative w-full h-[210px] sm:h-[240px] lg:h-[260px] xl:h-[275px] bg-[#1a1a1a] overflow-hidden flex flex-col">
+                      <div className="relative w-full h-[200px] sm:h-[235px] lg:h-[260px] xl:h-[275px] bg-[#111111] overflow-hidden flex flex-col shrink-0">
 
                         {/* Browser Bar Frame */}
                         <div className="w-full bg-[#1c1c1c] px-4 py-2 flex items-center justify-between border-b border-white/10 shrink-0 z-20">
@@ -490,7 +471,7 @@ export default function Works({ setPage }) {
                             <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                             <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                           </div>
-                          <div className="bg-black/60 rounded-full px-3 py-0.5 text-[10px] font-['Manrope'] text-[#bbb] truncate max-w-[170px] sm:max-w-[200px] border border-white/5 flex items-center gap-1">
+                          <div className="bg-black/60 rounded-full px-3 py-0.5 text-[10px] font-['Manrope'] text-[#bbb] truncate max-w-[180px] sm:max-w-[220px] border border-white/5 flex items-center gap-1">
                             <svg className="w-2.5 h-2.5 text-[#12b7d4] shrink-0" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                             </svg>
@@ -499,25 +480,35 @@ export default function Works({ setPage }) {
                           <div className="w-3" />
                         </div>
 
-                        {/* Lightweight, category-specific vector artwork */}
-                        <div className="relative w-full flex-1 overflow-hidden website-icon-stage">
-                          <div className="website-icon-grid" aria-hidden="true" />
-                          <div className="absolute inset-0 flex items-center justify-center text-[#12b7d4]">
-                            <div className="website-icon-orbit" aria-hidden="true" />
-                            <div className="website-icon-wrap">
-                              <WebsiteIcon type={ws.icon} />
-                            </div>
-                          </div>
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-black/25 pointer-events-none" />
+                        {/* Website Hero Section Screenshot Stage */}
+                        <div className="relative w-full flex-1 overflow-hidden bg-[#111111]">
+                          {isCurrent ? (
+                            <a
+                              href={ws.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="block w-full h-full group/img cursor-pointer"
+                              aria-label={`Open ${ws.name} live website (${ws.domain})`}
+                            >
+                              <img
+                                src={encodeURI(ws.image)}
+                                alt={`${ws.name} — ${ws.domain} hero section`}
+                                loading="eager"
+                                className="w-full h-[108%] -translate-y-[5.2%] object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
+                              />
+                            </a>
+                          ) : (
+                            <img
+                              src={encodeURI(ws.image)}
+                              alt={`${ws.name} — ${ws.domain} hero section`}
+                              loading={diff <= 3 ? "eager" : "lazy"}
+                              className="w-full h-[108%] -translate-y-[5.2%] object-cover object-top"
+                            />
+                          )}
+                          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#141414]/85 via-[#141414]/30 to-transparent pointer-events-none" />
 
-                          {/* Category Badge on Top Left of Image */}
-                          <div className="absolute top-3 left-3 z-20">
-                            <span className="px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-sm text-[10px] font-semibold tracking-wide text-white border border-white/10">
-                              {ws.tag}
-                            </span>
-                          </div>
-
-                          {/* Navigation Arrows on Active Card (Rush Republic exact placement) */}
+                          {/* Navigation Arrows on Active Card */}
                           {isCurrent && (
                             <>
                               <button
@@ -526,10 +517,10 @@ export default function Works({ setPage }) {
                                   e.stopPropagation();
                                   handlePrevSlide();
                                 }}
-                                className="absolute left-4 bottom-4 w-11 h-11 rounded-full bg-black/85 hover:bg-[#12b7d4] text-white flex items-center justify-center transition-all cursor-pointer shadow-xl border border-white/10 active:scale-95 z-30"
+                                className="absolute left-3 bottom-3 w-9 h-9 rounded-full bg-black/80 hover:bg-[#12b7d4] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg border border-white/15 active:scale-95 z-30"
                                 aria-label="Previous website"
                               >
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
                                 </svg>
                               </button>
@@ -539,10 +530,10 @@ export default function Works({ setPage }) {
                                   e.stopPropagation();
                                   handleNextSlide();
                                 }}
-                                className="absolute right-4 bottom-4 w-11 h-11 rounded-full bg-black/85 hover:bg-[#12b7d4] text-white flex items-center justify-center transition-all cursor-pointer shadow-xl border border-white/10 active:scale-95 z-30"
+                                className="absolute right-3 bottom-3 w-9 h-9 rounded-full bg-black/80 hover:bg-[#12b7d4] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg border border-white/15 active:scale-95 z-30"
                                 aria-label="Next website"
                               >
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
                                 </svg>
                               </button>
@@ -553,24 +544,27 @@ export default function Works({ setPage }) {
                       </div>
 
                       {/* Card Bottom Content */}
-                      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="text-[11px] font-semibold tracking-wide text-[#12b7d4]">
+                            <span className="text-[11px] font-semibold tracking-wide text-[#12b7d4] truncate">
                               {ws.category}
                             </span>
-                            <span className="text-[10px] font-['Outfit'] text-[#777]">
-                              {String(idx + 1).padStart(2, "0")}
+                            <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-semibold text-[#aaa] shrink-0">
+                              {ws.tag}
                             </span>
                           </div>
 
-                          <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit'] tracking-tight leading-tight">
+                          <h3 className="text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-white font-['Outfit'] tracking-tight leading-tight mt-0.5">
                             {ws.name}
                           </h3>
+                          <p className="text-xs text-[#999999] font-['Manrope'] line-clamp-2 mt-1.5 leading-relaxed">
+                            {ws.description}
+                          </p>
                         </div>
 
-                        {/* Bottom Pill Link to Live Website */}
-                        <div className="pt-2">
+                        {/* Bottom Pill Link to Live Website + Slide Index */}
+                        <div className="pt-2 flex items-center justify-between gap-2">
                           <a
                             href={ws.url}
                             target="_blank"
@@ -581,6 +575,9 @@ export default function Works({ setPage }) {
                             <span>Visit Live Website</span>
                             <span className="text-[#12b7d4] font-black group-hover:text-white transition-colors">↗</span>
                           </a>
+                          <span className="text-[11px] font-semibold font-['Outfit'] text-[#666]">
+                            {String(idx + 1).padStart(2, "0")} / {String(clientWebsites.length).padStart(2, "0")}
+                          </span>
                         </div>
                       </div>
                     </motion.div>

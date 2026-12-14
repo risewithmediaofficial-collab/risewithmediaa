@@ -71,7 +71,7 @@ Serving key economic hubs across South India—primarily Krishnagiri, Hosur, Dha
 ### Service 5: SaaS Platforms & WhatsApp Automation
 - **Purpose**: Eliminate manual coordination and automate repetitive business operations.
 - **Deliverables**:
-  - **Agency OS**: Unified operations system for agencies and multi-branch businesses with automated task tracking and billing.
+  - **Agency Upscale (https://agencyupscale.com/)**: All-in-one digital marketing CRM and agency operations software with visual lead pipelines, 31-day social media calendar, 1-tap client approvals, credential vault, GST invoicing, and GPS HR attendance.
   - **WhatsApp Cloud Automation**: Sub-second lead dispatch, automated appointment confirmations, proposal delivery, and payment reminder links.
   - Custom internal database dashboards and webhook automations.
 

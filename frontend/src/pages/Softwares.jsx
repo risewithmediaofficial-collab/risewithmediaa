@@ -5,51 +5,67 @@ import RevenueMotive from "../components/RevenueMotive";
 
 const saasProducts = [
   {
-    id: "company",
-    name: "Agency OS",
-    category: "Agency OS & Automation",
-    tagline: "Operations, Client Management & Agency OS",
+    id: "agencyupscale",
+    name: "Agency Upscale",
+    category: "Digital Marketing CRM & Agency OS",
+    tagline: "Manage Your Entire Agency. All in One Easy Place.",
     description:
-      "Cloud-native operating system built to centralize leads, automated WhatsApp pipelines, staff quotas, and client billing.",
-    badge: "Agency OS Platform",
+      "All-in-one SaaS CRM built for digital marketing agencies, creative studios, and sales teams — replacing messy spreadsheets, WhatsApp groups, Trello boards, and separate invoicing with one private workspace.",
+    badge: "AgencyUpscale • agencyupscale.com",
+    demoUrl: "https://agencyupscale.com/",
+    aboutUrl: "https://agencyupscale.com/solutions",
     stats: [
-      { label: "Pipelines Automated", value: "99.4%" },
-      { label: "Stores Managed", value: "16+" },
-      { label: "Uptime SLA", value: "99.9%" },
+      { label: "Saved Every Week", value: "12+ hrs" },
+      { label: "Free Forever Start", value: "₹0/mo" },
+      { label: "Private Workspaces", value: "100%" },
     ],
     features: [
-      "Multi-branch lead routing",
-      "Automated WhatsApp pipelines",
-      "Staff roles & automated billing",
+      "Visual Lead Board & 1-Click Client Setup",
+      "31-Day Social Media Calendar & 1-Tap Approvals",
+      "GST Invoices (UPI QR), Password Vault & GPS Attendance",
     ],
     dark: false,
     about: {
-      headline: "All-in-One Operations System for High-Growth Agencies",
+      headline: "Manage Your Entire Agency. All in One Easy Place.",
       summary:
-        "Agency OS unifies fragmented agency workflows into one real-time cloud suite. Built to eliminate manual coordination across lead intake, client communication, WhatsApp automation, and invoice collections.",
+        "AgencyUpscale (a product of Rise With Media) replaces 5 to 8 disconnected apps — spreadsheets, lost WhatsApp chats, Trello boards, and separate billing tools — saving 12+ hours every week. Built for digital marketing agencies, creative studios, and sales teams across India and worldwide with flat storage pricing and zero per-seat fees.",
       capabilities: [
         {
-          title: "Multi-Source Lead Pipeline",
-          desc: "Instant capture and routing from Meta Ads, Google Ads, and websites with sub-second team assignment.",
+          title: "Simple Lead Board & 1-Click Setup",
+          desc: "Track every deal step-by-step (New Lead → Contacted → First Call → Proposal Sent → Deal Won) and convert won deals into client profiles & project tasks in 1 click.",
         },
         {
-          title: "WhatsApp Cloud Automation",
-          desc: "Auto-dispatches proposals, onboarding briefs, payment reminders, and campaign updates directly to client WhatsApp.",
+          title: "31-Day Social Media & Content Calendar",
+          desc: "Plan reels, carousels, and stories across Instagram, Facebook, LinkedIn, YouTube, and X with monthly post and video target counters.",
         },
         {
-          title: "Billing & Invoicing Engine",
-          desc: "Integrated invoice generation, recurring retainer schedules, GST compliance, and one-click payment links.",
+          title: "1-Tap Client Portals & Password Vault",
+          desc: "Clients review and approve creatives on their phone with no login required, while website and ad logins stay protected in a role-locked vault.",
         },
         {
-          title: "Staff Quotas & Deliverables",
-          desc: "Role-based dashboards for creators, managers, and media buyers with automated task KPI tracking.",
+          title: "GST Invoicing, P&L & Payroll",
+          desc: "Generate 30-second GST tax invoices with UPI QR codes & PDF receipts, plus a PIN-locked Live Income, Expense, and Profit & Loss tracker.",
+        },
+        {
+          title: "Projects, Kanban & Task Timers",
+          desc: "Shared Kanban boards, sprint delivery tracking, EOD checklists, and team workload visibility for creators, editors, and developers.",
+        },
+        {
+          title: "GPS Attendance & Multi-Branch HR",
+          desc: "Staff mark attendance on mobile with GPS verification and WFH switching, plus SOP libraries, vendor tracking, and multi-branch operations.",
         },
       ],
+      pricingPlans: [
+        { name: "Free Forever", price: "₹0/mo", details: "100 MB • 3 Clients • 2 Seats • 1 Branch" },
+        { name: "Starter", price: "₹10/mo", details: "5 GB • 15 Clients • 8 Seats • 2 Branches" },
+        { name: "Growth (Popular)", price: "₹2,999/mo", details: "25 GB • 50 Clients • 25 Seats • 5 Branches" },
+        { name: "Enterprise Pro", price: "₹6,999/mo", details: "100 GB • 500 Clients • 100 Seats • 25 Branches" },
+      ],
       architecture: [
-        { label: "Deployment", value: "Cloud Multi-Tenant" },
-        { label: "Uptime SLA", value: "99.9% Guaranteed" },
-        { label: "Database", value: "Encrypted Cloud DB" },
-        { label: "Integrations", value: "WhatsApp API, Webhooks" },
+        { label: "Workspace", value: "100% Private Isolated" },
+        { label: "Pricing Model", value: "Flat Storage (No Seat Tax)" },
+        { label: "Backups", value: "Daily Automated Cloud" },
+        { label: "Website", value: "agencyupscale.com" },
       ],
     },
   },
@@ -219,22 +235,46 @@ export default function Softwares({ setPage }) {
                   </ul>
 
                   <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProduct(product)}
-                      className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 cursor-pointer shadow-sm inline-flex items-center gap-2 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
-                    >
-                      <span>About Software</span>
-                      <span className="text-[11px]">ℹ</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPage("contact")}
-                      className="text-xs font-bold text-black border border-black/20 hover:border-[#12b7d4] hover:text-[#12b7d4] px-5 py-3 rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
-                    >
-                      <span>Request Demo</span>
-                      <span className="text-[11px]">→</span>
-                    </button>
+                    {product.aboutUrl ? (
+                      <a
+                        href={product.aboutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 cursor-pointer shadow-sm inline-flex items-center gap-2 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
+                      >
+                        <span>About Software</span>
+                        <span className="text-[11px]">↗</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(product)}
+                        className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 cursor-pointer shadow-sm inline-flex items-center gap-2 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
+                      >
+                        <span>About Software</span>
+                        <span className="text-[11px]">ℹ</span>
+                      </button>
+                    )}
+                    {product.demoUrl ? (
+                      <a
+                        href={product.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-black border border-black/20 hover:border-[#12b7d4] hover:text-[#12b7d4] px-5 py-3 rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <span>Request Demo</span>
+                        <span className="text-[11px]">↗</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setPage("contact")}
+                        className="text-xs font-bold text-black border border-black/20 hover:border-[#12b7d4] hover:text-[#12b7d4] px-5 py-3 rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <span>Request Demo</span>
+                        <span className="text-[11px]">→</span>
+                      </button>
+                    )}
                   </div>
                 </motion.div>
 
@@ -246,65 +286,74 @@ export default function Softwares({ setPage }) {
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.55, delay: 0.1, ease: rushEase }}
                 >
-                  <div
-                    onClick={() => setSelectedProduct(product)}
-                    className={
-                      "rounded-3xl overflow-hidden border p-7 sm:p-9 shadow-lg cursor-pointer group transition-all duration-300 hover:border-[#12b7d4]/70 hover:shadow-2xl relative " +
-                      (product.dark
-                        ? "border-[#222] bg-[#000000] text-white hover:bg-[#080808]"
-                        : "border-[#eaeaea] bg-[#f9fafb] text-black hover:bg-white"
-                      )
-                    }
-                  >
-                    {/* Top Console Bar */}
-                    <div className="flex items-center justify-between mb-6 pb-4 border-b border-black/10 dark:border-white/10 gap-2 flex-wrap sm:flex-nowrap">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#12b7d4] animate-pulse" />
-                        <span className={"text-xs font-semibold tracking-wide " + (product.dark ? "text-[#aaa]" : "text-[#777]")}>
-                          Live Cloud App
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-semibold text-[#12b7d4] bg-[#12b7d4]/10 border border-[#12b7d4]/30 px-3 py-1 rounded-full group-hover:bg-[#12b7d4] group-hover:text-white transition-colors">
-                          Click for Details ℹ
-                        </span>
-                      </div>
-                    </div>
+                  {(() => {
+                    const CardEl = product.aboutUrl ? "a" : "div";
+                    const cardProps = product.aboutUrl
+                      ? { href: product.aboutUrl, target: "_blank", rel: "noopener noreferrer" }
+                      : { onClick: () => setSelectedProduct(product) };
 
-                    {/* Product Name & Tagline */}
-                    <h3 className={"text-3xl sm:text-4xl font-bold tracking-tight font-['Outfit'] mb-0.5 " + (product.dark ? "text-white" : "text-black")}>
-                      {product.name}
-                    </h3>
-                    <p className="font-['Manrope'] font-medium text-xs sm:text-sm text-[#12b7d4] mb-2 select-none">
-                      by Rise With Media
-                    </p>
-                    <p className="text-sm sm:text-base font-bold text-[#12b7d4] font-['Outfit'] tracking-tight mb-6">
-                      {product.tagline}
-                    </p>
+                    return (
+                      <CardEl
+                        {...cardProps}
+                        className={
+                          "block rounded-3xl overflow-hidden border p-7 sm:p-9 shadow-lg cursor-pointer group transition-all duration-300 hover:border-[#12b7d4]/70 hover:shadow-2xl relative " +
+                          (product.dark
+                            ? "border-[#222] bg-[#000000] text-white hover:bg-[#080808]"
+                            : "border-[#eaeaea] bg-[#f9fafb] text-black hover:bg-white"
+                          )
+                        }
+                      >
+                        {/* Top Console Bar */}
+                        <div className="flex items-center justify-between mb-6 pb-4 border-b border-black/10 dark:border-white/10 gap-2 flex-wrap sm:flex-nowrap">
+                          <div className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#12b7d4] animate-pulse" />
+                            <span className={"text-xs font-semibold tracking-wide " + (product.dark ? "text-[#aaa]" : "text-[#777]")}>
+                              Live Cloud App
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-semibold text-[#12b7d4] bg-[#12b7d4]/10 border border-[#12b7d4]/30 px-3 py-1 rounded-full group-hover:bg-[#12b7d4] group-hover:text-white transition-colors">
+                              {product.aboutUrl ? "Explore Solutions ↗" : "Click for Details ℹ"}
+                            </span>
+                          </div>
+                        </div>
 
-                    {/* Stats Row */}
-                    <div className={"grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t " + (product.dark ? "border-[#222]" : "border-[#e5e5e5]")}>
-                      {product.stats.map((stat, i) => (
-                        <div key={i} className="flex flex-col gap-0.5">
-                          <span className="text-2xl sm:text-3xl font-black font-['Outfit'] text-[#12b7d4]">
-                            {stat.value}
-                          </span>
-                          <span className={"text-[11px] font-semibold " + (product.dark ? "text-[#888]" : "text-[#777]")}>
-                            {stat.label}
+                        {/* Product Name & Tagline */}
+                        <h3 className={"text-3xl sm:text-4xl font-bold tracking-tight font-['Outfit'] mb-0.5 " + (product.dark ? "text-white" : "text-black")}>
+                          {product.name}
+                        </h3>
+                        <p className="font-['Manrope'] font-medium text-xs sm:text-sm text-[#12b7d4] mb-2 select-none">
+                          by Rise With Media
+                        </p>
+                        <p className="text-sm sm:text-base font-bold text-[#12b7d4] font-['Outfit'] tracking-tight mb-6">
+                          {product.tagline}
+                        </p>
+
+                        {/* Stats Row */}
+                        <div className={"grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t " + (product.dark ? "border-[#222]" : "border-[#e5e5e5]")}>
+                          {product.stats.map((stat, i) => (
+                            <div key={i} className="flex flex-col gap-0.5">
+                              <span className="text-2xl sm:text-3xl font-black font-['Outfit'] text-[#12b7d4]">
+                                {stat.value}
+                              </span>
+                              <span className={"text-[11px] font-semibold " + (product.dark ? "text-[#888]" : "text-[#777]")}>
+                                {stat.label}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Interactive Click Hint Footer */}
+                        <div className={"mt-5 pt-3.5 border-t flex items-center justify-between text-[11px] transition-colors " + (product.dark ? "border-[#222] text-neutral-400" : "border-[#eaeaea] text-neutral-500")}>
+                          <span>{product.aboutUrl ? "Visit AgencyUpscale solutions overview" : "Click card to view software features & specs"}</span>
+                          <span className="text-[#12b7d4] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            <span>About Software</span>
+                            <span>{product.aboutUrl ? "↗" : "→"}</span>
                           </span>
                         </div>
-                      ))}
-                    </div>
-
-                    {/* Interactive Click Hint Footer */}
-                    <div className={"mt-5 pt-3.5 border-t flex items-center justify-between text-[11px] transition-colors " + (product.dark ? "border-[#222] text-neutral-400" : "border-[#eaeaea] text-neutral-500")}>
-                      <span>Click card to view software features & specs</span>
-                      <span className="text-[#12b7d4] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        <span>About Software</span>
-                        <span>→</span>
-                      </span>
-                    </div>
-                  </div>
+                      </CardEl>
+                    );
+                  })()}
                 </motion.div>
 
               </div>
@@ -395,6 +444,35 @@ export default function Softwares({ setPage }) {
                 </div>
               </div>
 
+              {/* Optional Transparent Storage Pricing Tiers */}
+              {selectedProduct.about.pricingPlans && (
+                <div className="mb-6">
+                  <h4 className="text-xs font-semibold tracking-wide text-neutral-400 mb-3 font-['Outfit']">
+                    Transparent Storage Pricing Plans
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {selectedProduct.about.pricingPlans.map((plan, i) => (
+                      <div
+                        key={i}
+                        className="p-3.5 rounded-2xl bg-neutral-900/90 border border-neutral-800 flex flex-col justify-between"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-xs font-bold text-white font-['Outfit']">
+                            {plan.name}
+                          </span>
+                          <span className="text-xs font-bold text-[#12b7d4] font-['Outfit']">
+                            {plan.price}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-neutral-400">
+                          {plan.details}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Architecture Specs */}
               <div className="mb-6 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800">
                 <h4 className="text-xs font-semibold tracking-wide text-neutral-400 mb-3 font-['Outfit']">
@@ -427,17 +505,29 @@ export default function Softwares({ setPage }) {
                   >
                     Close
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedProduct(null);
-                      setPage("contact");
-                    }}
-                    className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-md hover:scale-105 transition-all cursor-pointer"
-                  >
-                    <span>Request Demo & Pricing</span>
-                    <span>→</span>
-                  </button>
+                  {selectedProduct.demoUrl ? (
+                    <a
+                      href={selectedProduct.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-md hover:scale-105 transition-all cursor-pointer"
+                    >
+                      <span>Request Demo & Pricing</span>
+                      <span>↗</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedProduct(null);
+                        setPage("contact");
+                      }}
+                      className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-md hover:scale-105 transition-all cursor-pointer"
+                    >
+                      <span>Request Demo & Pricing</span>
+                      <span>→</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.div>
