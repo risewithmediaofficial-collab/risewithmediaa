@@ -213,7 +213,7 @@ export default function Home({ setPage }) {
           <div className="max-w-5xl mx-auto mb-8">
             <HeroMixingTitle />
 
-            {/* Subtitle: Not just visible, Memorable. */}
+            {/* Subtitle: Not just visible, Memorable & Making Money. */}
             <div className="overflow-visible flex flex-wrap justify-center items-baseline mt-3 gap-x-1.5 sm:gap-x-2 pb-2 pt-1">
               <motion.span
                 initial={{ opacity: 0, x: -25 }}
@@ -231,7 +231,7 @@ export default function Home({ setPage }) {
                 transition={{ duration: 0.45, ease: rushEase }}
                 className="font-['Manrope'] font-medium text-lg sm:text-xl md:text-2xl text-[#444444]"
               >
-                <span className="text-[#12b7d4] font-semibold">visible,</span> Memorable.
+                <span className="text-[#12b7d4] font-semibold">visible,</span> Memorable &amp; Making Money.
               </motion.span>
             </div>
           </div>
@@ -472,7 +472,7 @@ export default function Home({ setPage }) {
       {/* ─────────────────────────────────────────────────────────────────
           SECTION 4: RESULTS SPEAK LOUDER (Left-Aligned + Editorial SVG Stickers)
       ───────────────────────────────────────────────────────────────── */}
-      <ScrollSection fullScreen className="bg-white py-12 sm:py-16 border-b border-[#eaeaea] relative overflow-hidden">
+      <ScrollSection className="bg-white py-12 sm:py-16 lg:min-h-[calc(100vh-88px)] lg:flex lg:flex-col lg:justify-center border-b border-[#eaeaea] relative overflow-hidden">
 
         {/* Ambient Blur Color Effect (GPU Accelerated) */}
         <div className="ambient-glow absolute top-1/2 left-0 -translate-y-1/2 w-[550px] h-[340px] bg-gradient-to-r from-[#12b7d4]/15 via-[#38bdf8]/10 to-transparent rounded-full blur-[60px] pointer-events-none" />
@@ -538,7 +538,7 @@ export default function Home({ setPage }) {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.5, ease: rushEase }}
-              className="lg:col-span-6 flex items-center justify-center lg:justify-end"
+              className="hidden lg:flex lg:col-span-6 items-center justify-center lg:justify-end"
             >
               <ResultsSvgStickers />
             </motion.div>
