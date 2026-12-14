@@ -142,26 +142,9 @@ export default function Footer({ setPage }) {
 
         </div>
 
-        {/* Bottom copyright and legal disclaimer (Centered on mobile, split on desktop) */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#777777] pr-0 lg:pr-24">
-          <div className="flex items-center justify-center gap-5 font-medium">
-            <a
-              href={getUrlForPage("contact")}
-              onClick={(e) => handleSpaClick(e, "contact", setPage)}
-              className="hover:text-[#12b7d4] transition-colors cursor-pointer"
-            >
-              Terms &amp; Conditions
-            </a>
-            <span className="text-[#d1d5db]">·</span>
-            <a
-              href={getUrlForPage("contact")}
-              onClick={(e) => handleSpaClick(e, "contact", setPage)}
-              className="hover:text-[#12b7d4] transition-colors cursor-pointer"
-            >
-              Privacy Policy
-            </a>
-          </div>
-          <div className="text-center sm:text-right font-medium tracking-normal">
+        {/* Bottom copyright */}
+        <div className="pt-6 flex items-center justify-center text-xs text-[#777777]">
+          <div className="text-center font-medium tracking-normal">
             © {new Date().getFullYear()} By Rise With Media. All rights reserved.
           </div>
         </div>
