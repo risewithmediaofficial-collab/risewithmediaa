@@ -46,6 +46,12 @@
   Expires: 0
   X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1
 
+/digital-marketing*
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
+  Expires: 0
+  X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1
+
 /contact*
   Cache-Control: no-cache, no-store, must-revalidate
   Pragma: no-cache

@@ -1,7 +1,7 @@
 /** Canonical path helper shared across navigation links and SPA router. */
 export function getUrlForPage(page) {
   if (!page || page === "home") return "/";
-  if (["works", "clients", "contact", "softwares", "careers"].includes(page)) return `/${page}`;
+  if (["works", "clients", "contact", "softwares", "careers", "digital-marketing"].includes(page)) return `/${page}`;
   if (page.startsWith("service-")) {
     return `/services/${page.replace("service-", "")}`;
   }

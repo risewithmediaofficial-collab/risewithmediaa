@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollSection, { ScrollText, rushEase } from "../components/ScrollSection";
+import RevenueMotive from "../components/RevenueMotive";
 
 const saasProducts = [
   {
@@ -135,23 +136,27 @@ export default function Softwares({ setPage }) {
           <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-3 inline-block">
             Proprietary SaaS
           </ScrollText>
-          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
+          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
             SaaS & <span className="text-[#12b7d4]">Softwares</span>
           </ScrollText>
-          <ScrollText as="p" direction="up" delay={0.16} className="font-script text-xl sm:text-2xl md:text-3xl text-[#12b7d4] mb-6">
+          <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-5">
             Cloud operating systems built for scale.
           </ScrollText>
 
+          <div className="mb-5">
+            <RevenueMotive variant="inline" />
+          </div>
+
           {/* 1st in list: Available SaaS Platforms */}
           <ScrollText as="div" direction="up" delay={0.24} className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <span className="text-xs font-black uppercase tracking-widest text-[#888888] mr-1">
+            <span className="text-xs font-semibold tracking-wide text-[#888888] font-['Outfit'] mr-1">
               Available SaaS:
             </span>
             {saasProducts.map((prod) => (
               <button
                 key={prod.id}
                 onClick={() => scrollToProduct(prod.id)}
-                className="px-5 py-2.5 rounded-full border border-black bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-[#12b7d4] hover:border-[#12b7d4] transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-full border border-black bg-black text-white text-xs sm:text-sm font-semibold font-['Outfit'] hover:bg-[#12b7d4] hover:border-[#12b7d4] transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               >
                 <span>{prod.name}</span>
                 <span className="text-xs text-[#12b7d4]">↓</span>
@@ -178,17 +183,17 @@ export default function Softwares({ setPage }) {
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.55, ease: rushEase }}
                 >
-                  <span className="text-xs font-black uppercase tracking-widest text-[#12b7d4] mb-3 block">
+                  <span className="text-xs font-semibold tracking-wide text-[#12b7d4] font-['Outfit'] mb-3 block">
                     {product.badge}
                   </span>
 
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#000000] leading-tight mb-1 font-['Outfit']">
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#000000] leading-tight mb-1 font-['Outfit']">
                     {product.name.split(" ").slice(0, -1).join(" ")}{" "}
                     <span className="text-[#12b7d4]">{product.name.split(" ").slice(-1)}</span>
                   </h2>
 
-                  <p className="font-script text-2xl sm:text-3xl text-[#12b7d4] -mt-1 mb-2 select-none">
-                    by risewithmedia
+                  <p className="font-['Manrope'] font-medium text-sm sm:text-base text-[#666666] mb-2 select-none">
+                    by Rise With Media
                   </p>
 
                   <p className="text-base sm:text-lg font-bold text-[#12b7d4] font-['Outfit'] tracking-tight mb-4">
@@ -217,7 +222,7 @@ export default function Softwares({ setPage }) {
                     <button
                       type="button"
                       onClick={() => setSelectedProduct(product)}
-                      className="btn-rush-cyan text-xs uppercase tracking-wider px-6 sm:px-7 py-3 sm:py-3.5 cursor-pointer shadow-sm inline-flex items-center gap-2 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
+                      className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 sm:px-7 py-3 sm:py-3.5 cursor-pointer shadow-sm inline-flex items-center gap-2 hover:scale-[1.02] transition-all whitespace-nowrap shrink-0"
                     >
                       <span>About Software</span>
                       <span className="text-[11px]">ℹ</span>
@@ -255,23 +260,23 @@ export default function Softwares({ setPage }) {
                     <div className="flex items-center justify-between mb-6 pb-4 border-b border-black/10 dark:border-white/10 gap-2 flex-wrap sm:flex-nowrap">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#12b7d4] animate-pulse" />
-                        <span className={"text-xs font-black uppercase tracking-widest " + (product.dark ? "text-[#aaa]" : "text-[#777]")}>
+                        <span className={"text-xs font-semibold tracking-wide " + (product.dark ? "text-[#aaa]" : "text-[#777]")}>
                           Live Cloud App
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#12b7d4] bg-[#12b7d4]/10 border border-[#12b7d4]/30 px-3 py-1 rounded-full group-hover:bg-[#12b7d4] group-hover:text-white transition-colors">
+                        <span className="text-[11px] font-semibold text-[#12b7d4] bg-[#12b7d4]/10 border border-[#12b7d4]/30 px-3 py-1 rounded-full group-hover:bg-[#12b7d4] group-hover:text-white transition-colors">
                           Click for Details ℹ
                         </span>
                       </div>
                     </div>
 
                     {/* Product Name & Tagline */}
-                    <h3 className={"text-3xl sm:text-4xl font-black uppercase tracking-tight font-['Outfit'] mb-0.5 " + (product.dark ? "text-white" : "text-black")}>
+                    <h3 className={"text-3xl sm:text-4xl font-bold tracking-tight font-['Outfit'] mb-0.5 " + (product.dark ? "text-white" : "text-black")}>
                       {product.name}
                     </h3>
-                    <p className="font-script text-xl sm:text-2xl text-[#12b7d4] mb-2 select-none">
-                      by risewithmedia
+                    <p className="font-['Manrope'] font-medium text-xs sm:text-sm text-[#12b7d4] mb-2 select-none">
+                      by Rise With Media
                     </p>
                     <p className="text-sm sm:text-base font-bold text-[#12b7d4] font-['Outfit'] tracking-tight mb-6">
                       {product.tagline}
@@ -284,7 +289,7 @@ export default function Softwares({ setPage }) {
                           <span className="text-2xl sm:text-3xl font-black font-['Outfit'] text-[#12b7d4]">
                             {stat.value}
                           </span>
-                          <span className={"text-[10px] font-bold uppercase tracking-wider " + (product.dark ? "text-[#888]" : "text-[#777]")}>
+                          <span className={"text-[11px] font-semibold " + (product.dark ? "text-[#888]" : "text-[#777]")}>
                             {stat.label}
                           </span>
                         </div>
@@ -332,7 +337,7 @@ export default function Softwares({ setPage }) {
               <div className="flex items-center justify-between gap-4 pb-4 border-b border-neutral-800 mb-6">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#12b7d4] animate-pulse" />
-                  <span className="text-[11px] font-black uppercase tracking-widest text-[#12b7d4]">
+                  <span className="text-[11px] font-semibold tracking-wide text-[#12b7d4] font-['Outfit']">
                     About Software
                   </span>
                 </div>
@@ -348,14 +353,14 @@ export default function Softwares({ setPage }) {
 
               {/* Title & Tagline */}
               <div className="mb-6">
-                <div className="inline-block px-3 py-1 rounded-full bg-[#12b7d4]/10 border border-[#12b7d4]/30 text-[#12b7d4] text-[10px] font-black uppercase tracking-wider mb-2">
+                <div className="inline-block px-3 py-1 rounded-full bg-[#12b7d4]/10 border border-[#12b7d4]/30 text-[#12b7d4] text-[11px] font-semibold mb-2">
                   {selectedProduct.badge}
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight font-['Outfit'] text-white mb-0.5">
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight font-['Outfit'] text-white mb-0.5">
                   {selectedProduct.name}
                 </h3>
-                <p className="font-script text-lg sm:text-xl text-[#12b7d4] mb-2 select-none">
-                  by risewithmedia
+                <p className="font-['Manrope'] font-medium text-xs sm:text-sm text-[#12b7d4] mb-2 select-none">
+                  by Rise With Media
                 </p>
                 <p className="text-sm sm:text-base font-bold text-[#12b7d4] font-['Outfit']">
                   {selectedProduct.about.headline}
@@ -367,7 +372,7 @@ export default function Softwares({ setPage }) {
 
               {/* Core Capabilities */}
               <div className="mb-6">
-                <h4 className="text-xs font-black uppercase tracking-widest text-neutral-400 mb-3 font-['Outfit']">
+                <h4 className="text-xs font-semibold tracking-wide text-neutral-400 mb-3 font-['Outfit']">
                   Core Modules & Features
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -392,13 +397,13 @@ export default function Softwares({ setPage }) {
 
               {/* Architecture Specs */}
               <div className="mb-6 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800">
-                <h4 className="text-[11px] font-black uppercase tracking-widest text-neutral-400 mb-3 font-['Outfit']">
+                <h4 className="text-xs font-semibold tracking-wide text-neutral-400 mb-3 font-['Outfit']">
                   Cloud Architecture & Reliability
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {selectedProduct.about.architecture.map((arch, i) => (
                     <div key={i} className="flex flex-col">
-                      <span className="text-[10px] text-neutral-500 uppercase tracking-wider font-bold">
+                      <span className="text-[11px] text-neutral-500 font-semibold font-['Outfit']">
                         {arch.label}
                       </span>
                       <span className="text-xs font-semibold text-neutral-200 mt-0.5">
@@ -428,7 +433,7 @@ export default function Softwares({ setPage }) {
                       setSelectedProduct(null);
                       setPage("contact");
                     }}
-                    className="btn-rush-cyan text-xs uppercase tracking-wider px-6 py-2.5 rounded-full font-bold inline-flex items-center gap-1.5 shadow-md hover:scale-105 transition-all cursor-pointer"
+                    className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-md hover:scale-105 transition-all cursor-pointer"
                   >
                     <span>Request Demo & Pricing</span>
                     <span>→</span>
@@ -445,16 +450,17 @@ export default function Softwares({ setPage }) {
       ───────────────────────────────────────────────────────────────── */}
       <ScrollSection className="py-12 sm:py-16 bg-[#f9f9f9] border-t border-[#eaeaea]">
         <div className="rush-container text-center max-w-2xl mx-auto">
-          <ScrollText as="h2" direction="up" delay={0.05} className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-black font-['Outfit'] mb-2">
+          <ScrollText as="h2" direction="up" delay={0.05} className="text-2xl sm:text-4xl font-bold tracking-tight text-black font-['Outfit'] mb-2">
             Deploy Your SaaS with <span className="text-[#12b7d4]">Rise With Media</span>
           </ScrollText>
-          <ScrollText as="p" direction="up" delay={0.12} className="font-script text-xl sm:text-2xl md:text-3xl text-[#12b7d4] mb-6">
+          <ScrollText as="p" direction="up" delay={0.12} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-6">
             Custom enterprise software, automation engines & workflows.
           </ScrollText>
-          <ScrollText as="div" direction="up" delay={0.18}>
+          <ScrollText as="div" direction="up" delay={0.18} className="flex flex-col items-center gap-4">
+            <RevenueMotive variant="inline" />
             <button
               onClick={() => setPage("contact")}
-              className="btn-rush-black text-xs uppercase tracking-wider px-8 py-3.5 cursor-pointer hover:bg-[#12b7d4] hover:text-white transition-all shadow-sm"
+              className="btn-rush-black text-xs sm:text-sm font-['Outfit'] font-semibold px-8 py-3.5 cursor-pointer hover:bg-[#12b7d4] hover:text-white transition-all shadow-sm"
             >
               Partner With Us &rarr;
             </button>

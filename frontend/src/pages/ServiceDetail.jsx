@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import ScrollSection from "../components/ScrollSection";
+import RevenueMotive from "../components/RevenueMotive";
 
 // Service Card Images (Black, White & Blue/Cyan Theme)
 import contentSocialImg from "../assets/services/content_social.jpg";
@@ -11,10 +12,10 @@ export const servicesData = {
   "service-content-social": {
     id: "service-content-social",
     tag: "Content & Social",
-    title: "CONTENT & SOCIAL MEDIA",
+    title: "Content & Social Media",
     highlightTitle: (
       <>
-        CONTENT & <span className="text-[#12b7d4]">SOCIAL MEDIA</span>
+        Content & <span className="text-[#12b7d4]">Social Media</span>
       </>
     ),
     shortTitle: "Content & Social Media",
@@ -69,10 +70,10 @@ export const servicesData = {
   "service-websites-funnels": {
     id: "service-websites-funnels",
     tag: "Websites & Funnels",
-    title: "WEBSITES & CONVERSION FUNNELS",
+    title: "Websites & Conversion Funnels",
     highlightTitle: (
       <>
-        WEBSITES & <span className="text-[#12b7d4]">CONVERSION FUNNELS</span>
+        Websites & <span className="text-[#12b7d4]">Conversion Funnels</span>
       </>
     ),
     shortTitle: "Websites & Funnels",
@@ -127,10 +128,10 @@ export const servicesData = {
   "service-performance-marketing": {
     id: "service-performance-marketing",
     tag: "Performance Marketing",
-    title: "PERFORMANCE MARKETING",
+    title: "Performance Marketing",
     highlightTitle: (
       <>
-        PERFORMANCE <span className="text-[#12b7d4]">MARKETING</span>
+        Performance <span className="text-[#12b7d4]">Marketing</span>
       </>
     ),
     shortTitle: "Performance Marketing",
@@ -185,10 +186,10 @@ export const servicesData = {
   "service-saas-technology": {
     id: "service-saas-technology",
     tag: "Technology & SaaS",
-    title: "SAAS PRODUCTS & BUSINESS TECHNOLOGY",
+    title: "SaaS Products & Business Technology",
     highlightTitle: (
       <>
-        SAAS PRODUCTS & <span className="text-[#12b7d4]">BUSINESS TECHNOLOGY</span>
+        SaaS Products & <span className="text-[#12b7d4]">Business Technology</span>
       </>
     ),
     shortTitle: "Technology & SaaS",
@@ -301,31 +302,35 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
             <div className="lg:col-span-7">
               {/* Category Badge - No Numbers */}
               <div className="flex items-center gap-3 mb-6">
-                <span className="tag-bubble-cyan text-xs uppercase tracking-widest font-black py-1 px-3.5">
+                <span className="tag-bubble-cyan text-xs font-semibold py-1 px-3.5">
                   {service.tag}
                 </span>
               </div>
 
               {/* Main Headline with Blue Word Highlight */}
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-black leading-[1.05] mb-3 font-['Outfit']">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-black leading-[1.05] mb-3 font-['Outfit']">
                 {service.highlightTitle || service.title}
               </h1>
 
-              {/* Subtitle in Caveat script italic blue font like second image */}
-              <p className="font-script text-2xl sm:text-3xl md:text-4xl text-[#12b7d4] leading-relaxed mb-6">
+              {/* Subtitle */}
+              <p className="font-['Manrope'] font-semibold text-xl sm:text-2xl text-[#12b7d4] leading-relaxed mb-5">
                 {service.subtitle}
               </p>
 
               {/* Detailed Description */}
-              <p className="text-base sm:text-lg text-[#555555] font-medium leading-relaxed mb-8 max-w-2xl">
+              <p className="text-base sm:text-lg text-[#555555] font-medium leading-relaxed mb-5 max-w-2xl">
                 {service.description}
               </p>
+
+              <div className="mb-6">
+                <RevenueMotive variant="inline" />
+              </div>
 
               {/* Hero CTAs */}
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={handleCtaClick}
-                  className="btn-rush-cyan text-xs sm:text-sm uppercase tracking-wider px-8 py-4 cursor-pointer shadow-md hover:scale-105 transition-transform"
+                  className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-8 py-4 cursor-pointer shadow-md hover:scale-105 transition-transform"
                 >
                   {service.ctaText}
                 </button>
@@ -333,7 +338,7 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
                   href={`https://wa.me/919345254648?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20${encodeURIComponent(service.shortTitle)}%20services.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-rush-black text-xs sm:text-sm uppercase tracking-wider px-7 py-4 cursor-pointer hover:bg-[#12b7d4] transition-all"
+                  className="btn-rush-black text-xs sm:text-sm font-['Outfit'] font-semibold px-7 py-4 cursor-pointer hover:bg-[#12b7d4] transition-all"
                 >
                   Chat on WhatsApp
                 </a>
@@ -350,10 +355,10 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="tag-bubble bg-[#12b7d4] text-white text-[11px] font-black uppercase tracking-wider mb-1.5 inline-block">
+                  <span className="tag-bubble bg-[#12b7d4] text-white text-[11px] font-semibold mb-1.5 inline-block">
                     Rise Service Suite
                   </span>
-                  <p className="text-lg font-black uppercase tracking-tight text-white">
+                  <p className="text-lg font-bold tracking-tight text-white font-['Outfit']">
                     {service.shortTitle}
                   </p>
                 </div>
@@ -370,10 +375,10 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
             <div>
-              <span className="tag-bubble bg-[#12b7d4] text-white text-xs uppercase tracking-wider font-bold mb-3 inline-block">
+              <span className="tag-bubble bg-[#12b7d4] text-white text-xs font-semibold mb-3 inline-block">
                 Core Capabilities
               </span>
-              <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-black font-['Outfit']">
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black font-['Outfit']">
                 {service.itemsTitle}
               </h2>
             </div>
@@ -398,7 +403,7 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
                     <span className="w-12 h-12 rounded-2xl bg-white border border-[#eaeaea] group-hover:border-[#12b7d4] flex items-center justify-center text-2xl shadow-xs transition-colors">
                       {item.icon}
                     </span>
-                    <span className="text-xs font-mono font-bold text-[#888888] group-hover:text-[#12b7d4] transition-colors">
+                    <span className="text-xs font-['Outfit'] font-bold text-[#888888] group-hover:text-[#12b7d4] transition-colors">
                       {(idx + 1).toString().padStart(2, "0")}
                     </span>
                   </div>
@@ -428,10 +433,10 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
         <div className="rush-container w-full">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="tag-bubble-cyan text-xs uppercase tracking-widest font-black mb-3 inline-block">
+            <span className="tag-bubble-cyan text-xs font-semibold mb-3 inline-block">
               Execution Architecture
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-black font-['Outfit'] mb-4">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black font-['Outfit'] mb-4">
               {service.processTitle}
             </h2>
             <p className="text-sm sm:text-base text-[#666666]">
@@ -452,17 +457,17 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="w-10 h-10 rounded-full bg-[#12b7d4]/10 text-[#087f94] font-mono font-black text-sm flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-full bg-[#12b7d4]/10 text-[#087f94] font-['Outfit'] font-bold text-sm flex items-center justify-center">
                       0{idx + 1}
                     </span>
                     {idx < service.processSteps.length - 1 && (
-                      <span className="hidden lg:block text-2xl font-black text-[#12b7d4]">
+                      <span className="hidden lg:block text-2xl font-bold text-[#12b7d4]">
                         →
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-black font-['Outfit'] mb-2">
+                  <h3 className="text-2xl font-bold tracking-tight text-black font-['Outfit'] mb-2">
                     {step}
                   </h3>
 
@@ -471,7 +476,7 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#f0f0f0] text-[11px] font-bold uppercase tracking-wider text-[#12b7d4]">
+                <div className="mt-6 pt-4 border-t border-[#f0f0f0] text-xs font-semibold text-[#12b7d4]">
                   Phase 0{idx + 1} Milestone
                 </div>
               </motion.div>
@@ -489,11 +494,14 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
             <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-[#12b7d4]/20 blur-3xl pointer-events-none" />
 
             <div className="relative z-10 max-w-3xl">
-              <span className="tag-bubble bg-[#12b7d4] text-white text-xs uppercase tracking-wider font-black mb-4 inline-block">
+              <div className="mb-4">
+                <RevenueMotive variant="dark" />
+              </div>
+              <span className="tag-bubble bg-[#12b7d4] text-white text-xs font-semibold mb-4 inline-block">
                 Ready To Get Started?
               </span>
 
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-['Outfit'] leading-[1.05] mb-6">
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-['Outfit'] leading-[1.05] mb-6">
                 {service.ctaText}
               </h2>
 
@@ -504,13 +512,13 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   onClick={handleCtaClick}
-                  className="btn-rush-cyan text-xs sm:text-sm uppercase tracking-wider px-9 py-4 cursor-pointer shadow-lg hover:scale-105 transition-transform"
+                  className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-9 py-4 cursor-pointer shadow-lg hover:scale-105 transition-transform"
                 >
                   Schedule Consultation →
                 </button>
                 <button
                   onClick={() => setPage("works")}
-                  className="px-8 py-4 rounded-full border border-white/20 text-white text-xs sm:text-sm uppercase tracking-wider font-bold hover:bg-white hover:text-black transition-colors cursor-pointer"
+                  className="px-8 py-4 rounded-full border border-white/20 text-white text-xs sm:text-sm font-['Outfit'] font-semibold hover:bg-white hover:text-black transition-colors cursor-pointer"
                 >
                   View Related Case Studies
                 </button>
@@ -525,10 +533,10 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
         <div className="rush-container w-full">
           <div className="flex items-center justify-between gap-4 mb-10">
             <div>
-              <span className="tag-bubble-cyan text-xs uppercase tracking-widest font-black mb-2 inline-block">
+              <span className="tag-bubble-cyan text-xs font-semibold mb-2 inline-block">
                 Comprehensive Suite
               </span>
-              <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-black font-['Outfit']">
+              <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-black font-['Outfit']">
                 Explore Other Services
               </h3>
             </div>
@@ -549,11 +557,11 @@ export default function ServiceDetail({ serviceId, setPage, setSelectedContactSe
                     <span className="text-xs text-[#12b7d4] font-bold">Read More →</span>
                   </div>
 
-                  <h4 className="text-lg sm:text-xl font-black uppercase tracking-tight text-black mb-2 font-['Outfit']">
+                  <h4 className="text-lg sm:text-xl font-bold tracking-tight text-black mb-2 font-['Outfit']">
                     {other.shortTitle || other.title}
                   </h4>
 
-                  <p className="font-script text-lg sm:text-xl text-[#12b7d4] leading-snug mb-4">
+                  <p className="font-['Manrope'] font-medium text-sm sm:text-base text-[#12b7d4] leading-snug mb-4">
                     {other.subtitle}
                   </p>
                 </div>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollSection, { ScrollText, rushEase } from "../components/ScrollSection";
 import ViewportVideo from "../components/ViewportVideo";
+import RevenueMotive from "../components/RevenueMotive";
 
 // Video Assets
 import reel1 from "../assets/clientvideos/Saran TIles 06.mp4";
@@ -26,6 +27,8 @@ function WebsiteIcon({ type }) {
     food: <><path d="M12 3c5 0 9 4 9 9s-4 9-9 9-9-4-9-9" /><path d="M3 3v8a3 3 0 0 0 6 0V3M6 3v18" /></>,
     signage: <><path d="M5 3h14v12H5zM9 15v6m6-6v6M7 21h10" /></>,
     fashion: <><path d="m8 4 4 3 4-3 5 5-3 3-2-2v11H8V10l-2 2-3-3 5-5Z" /></>,
+    music: <><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></>,
+    auto: <><path d="M5 17h14v-5l-2-5H7L5 12v5Z" /><circle cx="7.5" cy="17" r="2" /><circle cx="16.5" cy="17" r="2" /></>,
   };
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type] || paths.commerce}</svg>;
 }
@@ -62,14 +65,44 @@ const clientWebsites = [
     icon: "education",
   },
   {
-    id: "gyesproperty",
-    name: "GYES Property",
-    url: "https://gyesproperty.com",
-    domain: "gyesproperty.com",
-    category: "Real Estate & Developers",
-    tag: "Property Showcase",
-    description: "Premium property showcase with project floorplans, location blueprints, and direct broker lead routing.",
-    icon: "property",
+    id: "thenisaisweets",
+    name: "Thenisai Sweets",
+    url: "https://thenisaisweets.com",
+    domain: "thenisaisweets.com",
+    category: "Traditional Sweets & Bakery",
+    tag: "Sweets & Confectionery",
+    description: "Artisanal South Indian sweets, festive gift hampers, and online storefront built for seamless orders.",
+    icon: "food",
+  },
+  {
+    id: "chocodor",
+    name: "Choco D'or",
+    url: "https://chocodor.in",
+    domain: "chocodor.in",
+    category: "Artisanal Chocolates & Gifting",
+    tag: "Confectionery Brand",
+    description: "Signature chocolate & gourmet gifting storefront featuring curated collections, festive boxes, and fast checkout flows.",
+    icon: "food",
+  },
+  {
+    id: "skydemac",
+    name: "Sky Demac",
+    url: "https://skydemac.com",
+    domain: "skydemac.com",
+    category: "Automotive Detailing & Care",
+    tag: "Automotive Studio",
+    description: "Modern automotive detailing & multi-brand service portal engineered for service bookings and regional studio showcases.",
+    icon: "auto",
+  },
+  {
+    id: "killisbird",
+    name: "Killis Bird",
+    url: "https://killisbird.com",
+    domain: "killisbird.com",
+    category: "Engineering & Manufacturing",
+    tag: "Industrial Engineering",
+    description: "High-precision industrial engineering & manufacturing web presence built to showcase products and capture B2B inquiries.",
+    icon: "industry",
   },
   {
     id: "gyestraders",
@@ -291,36 +324,40 @@ export default function Works({ setPage }) {
           <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-3 inline-block">
             Case Studies
           </ScrollText>
-          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
+          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
             Case Studies & <span className="text-[#12b7d4]">Works</span>
           </ScrollText>
-          <ScrollText as="p" direction="up" delay={0.16} className="font-script text-xl sm:text-2xl md:text-3xl text-[#12b7d4] mb-6">
+          <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-5">
             Real brands. Measurable growth.
           </ScrollText>
+
+          <div className="mb-5">
+            <RevenueMotive variant="inline" />
+          </div>
 
           {/* Quick Navigation Pills Centered */}
           <ScrollText as="div" direction="up" delay={0.24} className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={() => scrollToSection("client-websites")}
-              className="px-5 py-2.5 rounded-full border border-black bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-[#12b7d4] hover:border-[#12b7d4] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-black bg-black text-white text-xs sm:text-sm font-semibold font-['Outfit'] hover:bg-[#12b7d4] hover:border-[#12b7d4] transition-colors cursor-pointer"
             >
               Client Websites
             </button>
             <button
               onClick={() => scrollToSection("reels")}
-              className="px-5 py-2.5 rounded-full border border-[#eaeaea] bg-white text-xs font-bold uppercase tracking-wider text-black hover:bg-[#000000] hover:text-white transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-[#eaeaea] bg-white text-xs sm:text-sm font-semibold font-['Outfit'] text-black hover:bg-[#000000] hover:text-white transition-colors cursor-pointer"
             >
               Reels & Videos
             </button>
             <button
               onClick={() => scrollToSection("campaigns")}
-              className="px-5 py-2.5 rounded-full border border-[#eaeaea] bg-white text-xs font-bold uppercase tracking-wider text-black hover:bg-[#000000] hover:text-white transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-[#eaeaea] bg-white text-xs sm:text-sm font-semibold font-['Outfit'] text-black hover:bg-[#000000] hover:text-white transition-colors cursor-pointer"
             >
               Ad Campaigns
             </button>
             <button
               onClick={() => setPage("softwares")}
-              className="px-5 py-2.5 rounded-full border border-[#12b7d4]/40 bg-[#e6f9fc] text-[#087f94] text-xs font-bold uppercase tracking-wider hover:bg-[#12b7d4] hover:text-white transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-[#12b7d4]/40 bg-[#e6f9fc] text-[#087f94] text-xs sm:text-sm font-semibold font-['Outfit'] hover:bg-[#12b7d4] hover:text-white transition-colors cursor-pointer"
             >
               SaaS Softwares →
             </button>
@@ -344,10 +381,10 @@ export default function Works({ setPage }) {
                 Client Showcase
               </span>
               <div className="relative inline-block">
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-black uppercase tracking-tight text-[#000000] leading-[0.95] font-['Outfit']">
-                  CLIENT<br />
-                  WEBSITES<br />
-                  <span className="text-[#12b7d4]">LIVE</span>
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-bold tracking-tight text-[#000000] leading-[0.98] font-['Outfit']">
+                  Client<br />
+                  Websites<br />
+                  <span className="text-[#12b7d4]">Live</span>
                 </h2>
 
                 {/* Tilted Sticker Button matching Home page "Results Speak Louder" */}
@@ -355,26 +392,26 @@ export default function Works({ setPage }) {
                   whileHover={{ scale: 1.08, rotate: -2 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                  className="hidden sm:block absolute left-6 sm:left-10 top-[48%] -rotate-[5deg] bg-white text-black border-2 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider shadow-[4px_4px_0px_rgba(0,0,0,1)] select-none z-20 pointer-events-none"
+                  className="hidden sm:block absolute left-6 sm:left-10 top-[48%] -rotate-[5deg] bg-white text-black border-2 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold font-['Outfit'] shadow-[4px_4px_0px_rgba(0,0,0,1)] select-none z-20 pointer-events-none"
                 >
                   Client Websites
                 </motion.div>
               </div>
 
-              <p className="font-script text-xl sm:text-2xl text-[#12b7d4] mt-5 mb-2">
+              <p className="font-['Manrope'] font-medium text-base sm:text-lg text-[#555555] mt-5 mb-2">
                 Crafted for speed, organic search, and high-conversion funnels.
               </p>
 
               {/* Status and Active Info */}
               <div className="mt-4 flex items-center gap-3">
-                <span className="text-xs font-black uppercase tracking-widest text-[#888888] bg-[#f5f5f5] px-3.5 py-1.5 rounded-full border border-[#eaeaea]">
+                <span className="text-xs font-semibold tracking-wide text-[#888888] bg-[#f5f5f5] px-3.5 py-1.5 rounded-full border border-[#eaeaea]">
                   Live Client Deployment
                 </span>
                 <a
                   href={currentActive.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-black uppercase tracking-wider text-[#12b7d4] hover:underline flex items-center gap-1 font-bold"
+                  className="text-xs font-semibold text-[#12b7d4] hover:underline flex items-center gap-1"
                 >
                   <span>{currentActive.domain}</span>
                   <span className="text-sm">↗</span>
@@ -403,7 +440,7 @@ export default function Works({ setPage }) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
-                <span className="text-xs font-bold text-[#888888] uppercase tracking-wider ml-1">
+                <span className="text-xs font-medium text-[#888888] ml-1">
                   Swipe or click cards
                 </span>
               </div>
@@ -453,7 +490,7 @@ export default function Works({ setPage }) {
                             <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
                             <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
                           </div>
-                          <div className="bg-black/60 rounded-full px-3 py-0.5 text-[10px] font-mono text-[#bbb] truncate max-w-[170px] sm:max-w-[200px] border border-white/5 flex items-center gap-1">
+                          <div className="bg-black/60 rounded-full px-3 py-0.5 text-[10px] font-['Manrope'] text-[#bbb] truncate max-w-[170px] sm:max-w-[200px] border border-white/5 flex items-center gap-1">
                             <svg className="w-2.5 h-2.5 text-[#12b7d4] shrink-0" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                             </svg>
@@ -475,7 +512,7 @@ export default function Works({ setPage }) {
 
                           {/* Category Badge on Top Left of Image */}
                           <div className="absolute top-3 left-3 z-20">
-                            <span className="px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-sm text-[10px] font-black uppercase tracking-wider text-white border border-white/10">
+                            <span className="px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-sm text-[10px] font-semibold tracking-wide text-white border border-white/10">
                               {ws.tag}
                             </span>
                           </div>
@@ -519,15 +556,15 @@ export default function Works({ setPage }) {
                       <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="text-[11px] font-black uppercase tracking-wider text-[#12b7d4]">
+                            <span className="text-[11px] font-semibold tracking-wide text-[#12b7d4]">
                               {ws.category}
                             </span>
-                            <span className="text-[10px] font-mono text-[#777]">
+                            <span className="text-[10px] font-['Outfit'] text-[#777]">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
                           </div>
 
-                          <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-['Outfit'] tracking-tight leading-tight">
+                          <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Outfit'] tracking-tight leading-tight">
                             {ws.name}
                           </h3>
                         </div>
@@ -539,7 +576,7 @@ export default function Works({ setPage }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-xs font-black uppercase tracking-wider shadow-sm hover:bg-[#12b7d4] hover:text-white transition-all cursor-pointer group"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-xs font-semibold font-['Outfit'] shadow-sm hover:bg-[#12b7d4] hover:text-white transition-all cursor-pointer group"
                           >
                             <span>Visit Live Website</span>
                             <span className="text-[#12b7d4] font-black group-hover:text-white transition-colors">↗</span>
@@ -557,7 +594,7 @@ export default function Works({ setPage }) {
           {/* Quick Clickable Website Directory Pills */}
           <div className="mt-12 pt-8 border-t border-[#eaeaea]">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-black uppercase tracking-widest text-[#888888]">
+              <span className="text-xs font-semibold tracking-wide text-[#888888] font-['Outfit']">
                 Jump Directly to Any Client Website:
               </span>
               <span className="text-xs font-bold text-[#12b7d4]">
@@ -594,14 +631,14 @@ export default function Works({ setPage }) {
         {/* Background "RISE WITH MEDIA" Stroke Text Blend */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
           <span
-            className="text-[5.5rem] sm:text-[10rem] md:text-[14rem] lg:text-[17rem] font-black uppercase tracking-tight whitespace-nowrap leading-none select-none opacity-20"
+            className="text-[5.5rem] sm:text-[10rem] md:text-[14rem] lg:text-[17rem] font-bold tracking-tight whitespace-nowrap leading-none select-none opacity-20"
             style={{
               fontFamily: "'Outfit', sans-serif",
               WebkitTextStroke: "2px rgba(0, 0, 0, 0.35)",
               color: "transparent",
             }}
           >
-            RISE WITH MEDIA
+            Rise With Media
           </span>
         </div>
 
@@ -612,10 +649,10 @@ export default function Works({ setPage }) {
             <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-2 inline-block">
               Short-Form Content Engine
             </ScrollText>
-            <ScrollText as="h2" direction="up" delay={0.08} className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-[#000000] font-['Outfit'] leading-tight mb-2">
+            <ScrollText as="h2" direction="up" delay={0.08} className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-tight mb-2">
               High-Retention <span className="text-[#12b7d4]">Reels</span>
             </ScrollText>
-            <ScrollText as="p" direction="up" delay={0.16} className="font-script text-lg sm:text-xl md:text-2xl text-[#12b7d4]">
+            <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-sm sm:text-base md:text-lg text-[#555555]">
               Engineered for algorithmic reach, viral watch-time & high conversion.
             </ScrollText>
           </div>
@@ -645,18 +682,18 @@ export default function Works({ setPage }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
                 
                 <div className="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
+                  <span className="text-[10px] font-semibold tracking-wide text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
                     Creators x Brands
                   </span>
-                  <h4 className="font-black text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
+                  <h4 className="font-bold text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
                     Beauty & Lifestyle
                   </h4>
                 </div>
 
               </motion.div>
 
-              <span className="text-xs font-black uppercase tracking-[0.25em] text-[#777777] mt-3 sm:mt-4">
-                REELS
+              <span className="text-xs font-semibold tracking-widest text-[#777777] font-['Outfit'] mt-3 sm:mt-4">
+                Reels
               </span>
             </motion.div>
 
@@ -682,18 +719,18 @@ export default function Works({ setPage }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
                 
                 <div className="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
+                  <span className="text-[10px] font-semibold tracking-wide text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
                     Viral Reach
                   </span>
-                  <h4 className="font-black text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
+                  <h4 className="font-bold text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
                     Creators x Brands
                   </h4>
                 </div>
 
               </motion.div>
 
-              <span className="text-xs font-black uppercase tracking-[0.25em] text-[#777777] mt-2.5 sm:mt-3">
-                REELS
+              <span className="text-xs font-semibold tracking-widest text-[#777777] font-['Outfit'] mt-2.5 sm:mt-3">
+                Reels
               </span>
             </motion.div>
 
@@ -719,23 +756,23 @@ export default function Works({ setPage }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
                 
                 {/* Circular Brand Badge */}
-                <div className="absolute bottom-5 right-4 w-12 h-12 rounded-full bg-[#12b7d4] border-2 border-white flex items-center justify-center text-white text-[9px] font-black uppercase text-center shadow-lg p-1 select-none pointer-events-none">
+                <div className="absolute bottom-5 right-4 w-12 h-12 rounded-full bg-[#12b7d4] border-2 border-white flex items-center justify-center text-white text-[9px] font-bold font-['Outfit'] text-center shadow-lg p-1 select-none pointer-events-none">
                   Rise Media
                 </div>
 
                 <div className="absolute bottom-5 left-5 right-18 text-white pointer-events-none">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
+                  <span className="text-[10px] font-semibold tracking-wide text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
                     Hospitality
                   </span>
-                  <h4 className="font-black text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
+                  <h4 className="font-bold text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
                     Brand Influence
                   </h4>
                 </div>
 
               </motion.div>
 
-              <span className="text-xs font-black uppercase tracking-[0.25em] text-[#777777] mt-2.5 sm:mt-3">
-                REELS
+              <span className="text-xs font-semibold tracking-widest text-[#777777] font-['Outfit'] mt-2.5 sm:mt-3">
+                Reels
               </span>
             </motion.div>
 
@@ -744,7 +781,7 @@ export default function Works({ setPage }) {
           {/* Quick Reel Filter Directory Pills */}
           <div className="mt-8 sm:mt-10 pt-4 sm:pt-6 border-t border-[#eaeaea]">
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-black uppercase tracking-widest text-[#888888]">
+              <span className="text-xs font-semibold tracking-wide text-[#888888] font-['Outfit']">
                 Select Any Reel to Play:
               </span>
               <span className="text-xs font-bold text-[#12b7d4]">
@@ -781,11 +818,11 @@ export default function Works({ setPage }) {
               <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-2 inline-block">
                 Performance Creatives
               </ScrollText>
-              <ScrollText as="h2" direction="up" delay={0.1} className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-black font-['Outfit']">
+              <ScrollText as="h2" direction="up" delay={0.1} className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black font-['Outfit']">
                 Ad Creatives & <span className="text-[#12b7d4]">Campaigns</span>
               </ScrollText>
             </div>
-            <ScrollText as="p" direction="up" delay={0.18} className="font-script text-lg sm:text-xl md:text-2xl text-[#12b7d4]">
+            <ScrollText as="p" direction="up" delay={0.18} className="font-['Manrope'] font-medium text-sm sm:text-base md:text-lg text-[#555555]">
               Data-backed creative engines crafted to stop the scroll.
             </ScrollText>
           </div>
@@ -809,7 +846,7 @@ export default function Works({ setPage }) {
                 </div>
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#888888]">
+                    <span className="text-xs font-semibold tracking-wide text-[#888888]">
                       {camp.brand}
                     </span>
                     <span className="tag-bubble text-[10px] py-0.5 px-2">
@@ -825,10 +862,11 @@ export default function Works({ setPage }) {
           </div>
 
           {/* Bottom Banner */}
-          <ScrollText as="div" direction="up" delay={0.1} className="mt-8 sm:mt-10 text-center">
+          <ScrollText as="div" direction="up" delay={0.1} className="mt-8 sm:mt-10 text-center flex flex-col items-center gap-4">
+            <RevenueMotive variant="inline" />
             <button
               onClick={() => setPage("contact")}
-              className="btn-rush-black text-xs uppercase tracking-wider px-8 py-3.5 cursor-pointer"
+              className="btn-rush-black text-xs sm:text-sm font-['Outfit'] font-semibold px-8 py-3.5 cursor-pointer"
             >
               Start Your Campaign With Us →
             </button>

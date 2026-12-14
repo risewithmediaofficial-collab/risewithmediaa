@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import ScrollSection, { ScrollText } from "../components/ScrollSection";
+import RevenueMotive from "../components/RevenueMotive";
 
 const EMAILJS_SERVICE_ID = "service_s15r115";
 const EMAILJS_TEMPLATE_ID = "template_hpylv7f";
@@ -110,12 +111,13 @@ export default function Contact({ initialService = "" }) {
             <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-2.5 inline-block">
               Let's Talk Business
             </ScrollText>
-            <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-black uppercase tracking-tight text-[#000000] font-['Outfit'] mb-2">
+            <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-[#000000] font-['Outfit'] mb-2">
               Let’s Build Something <span className="text-[#12b7d4]">Great</span>
             </ScrollText>
-            <ScrollText as="p" direction="up" delay={0.16} className="font-script text-lg sm:text-xl md:text-2xl text-[#12b7d4]">
+            <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-4">
               Tell us about your brand and let’s make big things happen.
             </ScrollText>
+            <RevenueMotive variant="inline" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -132,7 +134,7 @@ export default function Contact({ initialService = "" }) {
 
                 {/* Name */}
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
+                  <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-2">
                     Name: (Who are we talking to?) *
                   </label>
                   <input
@@ -148,7 +150,7 @@ export default function Contact({ initialService = "" }) {
                 {/* Email & Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
+                    <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-2">
                       Email: (How do we reach you?) *
                     </label>
                     <input
@@ -161,7 +163,7 @@ export default function Contact({ initialService = "" }) {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
+                    <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-2">
                       Phone: (Let's talk business) *
                     </label>
                     <input
@@ -177,7 +179,7 @@ export default function Contact({ initialService = "" }) {
 
                 {/* Business Name */}
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
+                  <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-2">
                     Your Business Name *
                   </label>
                   <input
@@ -192,7 +194,7 @@ export default function Contact({ initialService = "" }) {
 
                 {/* Challenge in One Sentence */}
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
+                  <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-2">
                     Your Challenge in One Sentence
                   </label>
                   <textarea
@@ -206,7 +208,7 @@ export default function Contact({ initialService = "" }) {
 
                 {/* Services Checkboxes */}
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-3">
+                  <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-3">
                     Select Services Needed:
                   </label>
                   <div className="flex flex-wrap gap-2.5">
@@ -232,7 +234,7 @@ export default function Contact({ initialService = "" }) {
 
                 {/* How Did You Hear About Us? */}
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-3">
+                  <label className="block text-xs font-semibold tracking-wide text-black font-['Outfit'] mb-3">
                     How did you hear about us?
                   </label>
                   <div className="flex flex-wrap gap-2.5">
@@ -260,7 +262,7 @@ export default function Contact({ initialService = "" }) {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="btn-rush-cyan w-full py-4 text-sm uppercase tracking-wider font-black cursor-pointer shadow-md"
+                    className="btn-rush-cyan w-full py-4 text-sm font-semibold font-['Outfit'] cursor-pointer shadow-md"
                   >
                     {status === "submitting" ? "Submitting..." : "Let's Dominate"}
                   </button>
@@ -301,13 +303,13 @@ export default function Contact({ initialService = "" }) {
             >
 
               <div className="rounded-3xl border border-[#eaeaea] p-8 bg-[#fcfcfc]">
-                <h3 className="text-xl font-black uppercase text-black font-['Outfit'] mb-6">
+                <h3 className="text-xl font-bold text-black font-['Outfit'] mb-6">
                   Direct Line
                 </h3>
 
                 <div className="space-y-6 text-sm">
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#888888] mb-1">
+                    <span className="block text-xs font-semibold tracking-wide text-[#888888] font-['Outfit'] mb-1">
                       Phone & Business
                     </span>
                     <a
@@ -319,7 +321,7 @@ export default function Contact({ initialService = "" }) {
                   </div>
 
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#888888] mb-1">
+                    <span className="block text-xs font-semibold tracking-wide text-[#888888] font-['Outfit'] mb-1">
                       Email
                     </span>
                     <a
@@ -331,7 +333,7 @@ export default function Contact({ initialService = "" }) {
                   </div>
 
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#888888] mb-1">
+                    <span className="block text-xs font-semibold tracking-wide text-[#888888] font-['Outfit'] mb-1">
                       Agency Headquarters
                     </span>
                     <p className="font-bold text-black">
@@ -345,7 +347,7 @@ export default function Contact({ initialService = "" }) {
                     href="https://wa.me/919345254648"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-rush-black w-full text-center text-xs uppercase tracking-wider py-3.5"
+                    className="btn-rush-black w-full text-center text-xs sm:text-sm font-['Outfit'] font-semibold py-3.5"
                   >
                     Quick Chat on WhatsApp →
                   </a>
@@ -354,10 +356,8 @@ export default function Contact({ initialService = "" }) {
 
               {/* Rush Republic Guarantee Badge */}
               <div className="rounded-3xl bg-black text-white p-8">
-                <span className="tag-bubble-cyan mb-3">
-                  Our Promise
-                </span>
-                <h4 className="text-xl font-black uppercase tracking-tight text-white mb-2 font-['Outfit']">
+                <RevenueMotive variant="dark" className="mb-3" />
+                <h4 className="text-xl font-bold tracking-tight text-white mb-2 font-['Outfit']">
                   Quality, Clarity & Zero Fluff
                 </h4>
                 <p className="text-sm text-neutral-300 leading-relaxed font-normal">

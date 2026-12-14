@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fredoka:wght@300..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=League+Spartan:wght@400..900&family=Outfit:wght@100..900&family=Questrial&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @layer base {
@@ -21,9 +21,10 @@
   }
 
   html, body {
+    position: relative;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
     -webkit-overflow-scrolling: touch;
   }
@@ -154,23 +155,20 @@
 .reel-orbit-one { width: 18rem; height: 18rem; left: -5rem; top: 2rem; }
 .reel-orbit-two { width: 14rem; height: 14rem; right: -4rem; bottom: 1rem; border-color: rgba(255,255,255,.18); }
 
-/* ─── Typography & Utility Classes ─── */
+/* ─── Typography & Utility Classes (Outfit Headings + Manrope Body Only) ─── */
 .font-outfit,
 .font-\[\'Outfit\'\],
-.font-michroma,
-.font-\[\'Michroma\'\],
-.font-oswald,
-.font-\[\'Oswald\'\],
-.font-sansation,
-.font-\[\'Sansation\'\],
 .font-heading,
-.font-title,
-.font-varela,
-.font-\[\'Varela_Round\'\] {
+.font-title {
   font-family: 'Outfit', sans-serif !important;
 }
 
-/* Crisp geometric weight balance (SemiBold / Bold matching Givonic specimen) */
+.font-manrope,
+.font-\[\'Manrope\'\] {
+  font-family: 'Manrope', sans-serif !important;
+}
+
+/* Crisp geometric weight balance matching "Meet Your Growth Engine" */
 h1.font-black, h2.font-black, h3.font-black, h4.font-black,
 .font-\[\'Outfit\'\].font-black {
   font-weight: 700 !important;
@@ -179,18 +177,6 @@ h1.font-black, h2.font-black, h3.font-black, h4.font-black,
 h1.font-bold, h2.font-bold, h3.font-bold, h4.font-bold,
 .font-\[\'Outfit\'\].font-bold {
   font-weight: 600 !important;
-}
-
-.font-spartan,
-.font-league-spartan,
-.font-\[\'League_Spartan\'\] {
-  font-family: 'League Spartan', sans-serif !important;
-}
-
-.font-script {
-  font-family: 'Caveat', cursive !important;
-  font-weight: 700;
-  letter-spacing: 0 !important;
 }
 
 .rush-container {
@@ -236,12 +222,13 @@ h1.font-bold, h2.font-bold, h3.font-bold, h4.font-bold,
   background-color: #e6f9fc;
   border: 1px solid rgba(18, 183, 212, 0.4);
   color: #087f94;
-  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
   font-size: 0.75rem;
   padding: 0.35rem 1rem;
   border-radius: 9999px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .btn-rush-cyan {

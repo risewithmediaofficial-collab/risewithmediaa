@@ -1,24 +1,17 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import ScrollSection, { ScrollText, rushEase } from "../components/ScrollSection";
+import RevenueMotive from "../components/RevenueMotive";
 import { logoColumns } from "../data/clientLogos";
 
 const stats = [
-  { num: "30+", label: "PROJECTS COMPLETED" },
-  { num: "20+", label: "BRANDS SCALED" },
-  { num: "1.4M+", label: "AUDIENCE REACH" },
-  { num: "5.3×", label: "AVERAGE ROAS" },
+  { num: "30+", label: "Projects Completed" },
+  { num: "20+", label: "Brands Scaled" },
+  { num: "1.4M+", label: "Audience Reach" },
+  { num: "5.3×", label: "Average ROAS" },
 ];
 
 const clientReviews = [
-  {
-    name: "Ahkila",
-    initial: "A",
-    company: "Krin Brin School",
-    role: "Founder",
-    quote: "Scaled from 0 to 4L monthly revenue in 3 months. Outstanding execution.",
-    bg: "from-[#12b7d4] to-[#0284c7]",
-  },
   {
     name: "Saranya",
     initial: "S",
@@ -53,13 +46,16 @@ export default function Clients({ setPage }) {
           <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-2.5 inline-block">
             Network & Partners
           </ScrollText>
-          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-black uppercase tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
+          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
             Our Clients &<br />
             Brand <span className="text-[#12b7d4]">Partners</span>
           </ScrollText>
-          <ScrollText as="p" direction="up" delay={0.16} className="font-script text-lg sm:text-xl md:text-2xl text-[#12b7d4] mb-6 sm:mb-8">
+          <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-5">
             Powering South India's high-growth brands.
           </ScrollText>
+          <div className="mb-6 sm:mb-8">
+            <RevenueMotive variant="inline" />
+          </div>
 
           {/* Key Stats Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
@@ -75,7 +71,7 @@ export default function Clients({ setPage }) {
                 <div className="text-2xl sm:text-4xl lg:text-5xl font-black text-black font-['Outfit'] mb-1 sm:mb-2">
                   {st.num}
                 </div>
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#777777]">
+                <div className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#777777]">
                   {st.label}
                 </div>
               </motion.div>
@@ -106,7 +102,7 @@ export default function Clients({ setPage }) {
               <span className="tag-bubble-cyan mb-4 inline-block w-fit self-start">
                 Client Brands
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-black uppercase tracking-tight text-[#000000] leading-[0.95] font-['Outfit'] mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-[#000000] leading-[0.98] font-['Outfit'] mb-4">
                 Trusted by<br />
                 Top <span className="text-[#12b7d4]">Brands</span>
               </h2>
@@ -175,12 +171,12 @@ export default function Clients({ setPage }) {
             <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-3 inline-block">
               Direct Feedback
             </ScrollText>
-            <ScrollText as="h2" direction="up" delay={0.1} className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-black font-['Outfit']">
+            <ScrollText as="h2" direction="up" delay={0.1} className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black font-['Outfit']">
               What Founders <span className="text-[#12b7d4]">Say</span>
             </ScrollText>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl gap-6">
             {clientReviews.map((rev, i) => (
               <motion.div
                 key={i}
@@ -224,10 +220,11 @@ export default function Clients({ setPage }) {
           </div>
 
           {/* Bottom CTA */}
-          <ScrollText as="div" direction="up" delay={0.1} className="mt-8 sm:mt-10 text-center">
+          <ScrollText as="div" direction="up" delay={0.1} className="mt-8 sm:mt-10 text-center flex flex-col items-center gap-4">
+            <RevenueMotive variant="inline" />
             <button
               onClick={() => setPage("contact")}
-              className="btn-rush-cyan text-xs uppercase tracking-wider px-8 py-3.5 cursor-pointer"
+              className="btn-rush-cyan text-xs sm:text-sm font-['Outfit'] font-semibold px-8 py-3.5 cursor-pointer"
             >
               Partner With Us →
             </button>

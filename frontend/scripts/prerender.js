@@ -101,6 +101,24 @@ const routes = [
     ]
   },
   {
+    route: 'digital-marketing',
+    title: 'Digital Marketing Growth Engine Funnel | Rise With Media',
+    description: 'Explore Rise With Media’s 6-stage Digital Marketing Growth Engine: Growth Strategy, Content & Media, Performance Marketing, Sales Funnels, Marketing Automation, and Digital Infrastructure.',
+    canonical: 'https://risewithmedia.com/digital-marketing',
+    keywords: 'digital marketing funnel, growth strategy Krishnagiri, performance marketing agency, sales funnels, WhatsApp marketing automation, digital infrastructure Rise With Media',
+    h1: 'Meet Your Growth Engine — 6-Stage Digital Marketing Funnel',
+    tagline: 'Turning Prospects Into Paying Customers Through Connected Digital Architecture',
+    bodyText: 'Explore the 6 core stages of Rise With Media’s Digital Marketing Growth Engine designed to position your brand, drive paid acquisition, optimize conversions, and automate retention.',
+    highlights: [
+      '01. Growth Strategy – Brand positioning and marketing strategy.',
+      '02. Content & Media – Reels, videos, creative and social media.',
+      '03. Performance Marketing – Paid ads and customer acquisition.',
+      '04. Sales Funnels – Landing pages, lead funnels and conversion optimisation.',
+      '05. Marketing Automation – WhatsApp automation, CRM and lead management.',
+      '06. Digital Infrastructure – Websites, e-commerce and custom software.'
+    ]
+  },
+  {
     route: 'services/content-social',
     title: 'Social Media Marketing & Instagram Reels Agency Krishnagiri | Rise With Media',
     description: 'Build a dominant social media brand in Krishnagiri & Hosur. Viral Instagram reel production, video editing, social media management, and content strategy.',

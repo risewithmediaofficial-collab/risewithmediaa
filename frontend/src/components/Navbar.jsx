@@ -43,10 +43,10 @@ export default function Navbar({ page, setPage }) {
               className="h-11 w-11 sm:h-13 sm:w-13 md:h-14 md:w-14 object-contain group-hover:scale-105 transition-transform shrink-0"
             />
             <div className="flex flex-col justify-center">
-              <span className="block text-lg sm:text-2xl font-bold tracking-tight text-[#000000] font-['League_Spartan'] leading-none">
+              <span className="block text-lg sm:text-2xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-none">
                 Rise With <span className="text-[#12b7d4]">Media</span>
               </span>
-              <span className="block text-[12px] sm:text-xs font-medium text-[#444444] font-['League_Spartan'] tracking-normal leading-none mt-1 select-none">
+              <span className="block text-[12px] sm:text-xs font-medium text-[#444444] font-['Manrope'] tracking-normal leading-none mt-1 select-none">
                 Plan . Create . Grow
               </span>
             </div>
@@ -82,7 +82,7 @@ export default function Navbar({ page, setPage }) {
             <a
               href={getUrlForPage("contact")}
               onClick={(e) => handleSpaClick(e, "contact", setPage, () => setMenuOpen(false))}
-              className="btn-rush-black cursor-pointer text-xs uppercase tracking-wider px-7 py-3 hover:bg-[#12b7d4] hover:text-white transition-all shadow-xs"
+              className="btn-rush-black cursor-pointer text-xs sm:text-sm tracking-normal px-7 py-3 font-['Outfit'] font-semibold hover:bg-[#12b7d4] hover:text-white transition-all shadow-xs"
             >
               Contact
             </a>
@@ -126,7 +126,7 @@ export default function Navbar({ page, setPage }) {
                   key={link.key}
                   href={getUrlForPage(link.key)}
                   onClick={(e) => handleSpaClick(e, link.key, setPage, () => setMenuOpen(false))}
-                  className={`text-left py-3 text-base font-bold uppercase tracking-wide border-b border-[#f5f5f5] transition-colors ${page === link.key ? "text-[#12b7d4] pl-3 border-l-2 border-l-[#12b7d4] bg-[#e6f9fc]/50" : "text-[#555555] hover:text-[#12b7d4]"
+                  className={`text-left py-3 text-base font-semibold tracking-normal font-['Outfit'] border-b border-[#f5f5f5] transition-colors ${page === link.key ? "text-[#12b7d4] pl-3 border-l-2 border-l-[#12b7d4] bg-[#e6f9fc]/50" : "text-[#555555] hover:text-[#12b7d4]"
                     }`}
                 >
                   {link.label}
@@ -137,7 +137,7 @@ export default function Navbar({ page, setPage }) {
                 <a
                   href={getUrlForPage("contact")}
                   onClick={(e) => handleSpaClick(e, "contact", setPage, () => setMenuOpen(false))}
-                  className="btn-rush-black w-full text-center py-3.5 text-xs uppercase tracking-wider hover:bg-[#12b7d4]"
+                  className="btn-rush-black w-full text-center py-3.5 text-xs sm:text-sm font-['Outfit'] font-semibold hover:bg-[#12b7d4]"
                 >
                   Contact Us
                 </a>
@@ -145,7 +145,7 @@ export default function Navbar({ page, setPage }) {
                   href="https://wa.me/919345254648"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-rush-cyan w-full text-center py-3.5 text-xs uppercase tracking-wider"
+                  className="btn-rush-cyan w-full text-center py-3.5 text-xs sm:text-sm font-['Outfit'] font-semibold"
                 >
                   WhatsApp Quick Chat
                 </a>

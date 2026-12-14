@@ -47,10 +47,9 @@
 - **WhatsApp Cloud Automation**: Automated lead alerts, proposal delivery, and customer follow-ups via WhatsApp API.
 
 ## Verified Results & Case Highlights
-- **Krin Brin School**: Scaled admissions and revenue from 0 to 4L monthly within 90 days.
 - **Saranya Elite Bridal Studio**: Generated high-intent bridal bookings within 2 weeks of Meta ad launch.
-- **Atros India & Hsieh Hsu India**: Industrial B2B platforms engineered for domestic and international machinery export inquiries.
-- **Valsii Official, Arunam Catering, Richi Foods, Chocodor**: Local consumer brands scaled with viral short-form content and performance ads.
+- **Atros India, Hsieh Hsu India & Killis Bird**: Industrial B2B platforms engineered for domestic and international machinery & manufacturing inquiries.
+- **Thenisai Sweets, Sky Demac, Valsii Official, Arunam Catering, Richi Foods, Choco D'or**: Consumer & commercial brands scaled with custom websites, short-form content, and performance ads.
 
 ## Canonical Pages & Links
 - [Home — Digital Marketing Agency in Krishnagiri & Hosur](https://risewithmedia.com/): Overview of services, results, and growth strategy.
@@ -59,6 +58,7 @@
 - [SaaS & Automation Softwares](https://risewithmedia.com/softwares): Custom CRM and WhatsApp automation systems.
 - [Careers at Rise With Media](https://risewithmedia.com/careers): Open on-site roles in Krishnagiri for Video Editors, MERN Full-Stack Interns, and Content Creators.
 - [Contact Rise With Media](https://risewithmedia.com/contact): Book a free strategy consultation or contact via WhatsApp.
+- [Digital Marketing Growth Engine Funnel](https://risewithmedia.com/digital-marketing): Interactive 6-stage funnel from Growth Strategy to Digital Infrastructure.
 - [Service: Content & Social Media Marketing](https://risewithmedia.com/services/content-social)
 - [Service: Websites & Conversion Funnels](https://risewithmedia.com/services/websites-funnels)
 - [Service: Performance Marketing & Meta Ads](https://risewithmedia.com/services/performance-marketing)

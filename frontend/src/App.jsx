@@ -8,6 +8,7 @@ import Clients from "./pages/Clients";
 import Contact from "./pages/Contact";
 import Softwares from "./pages/Softwares";
 import Careers from "./pages/Careers";
+import DigitalMarketingFunnel from "./pages/DigitalMarketingFunnel";
 import ServiceDetail, { servicesData } from "./pages/ServiceDetail";
 import { getUrlForPage } from "./routes";
 export { getUrlForPage };
@@ -81,6 +82,12 @@ export const routeMeta = {
     keywords: "careers Rise With Media, video editor jobs Krishnagiri, MERN full stack intern Krishnagiri, MERN internship Tamil Nadu, content creator jobs Hosur, digital marketing careers Krishnagiri",
     canonical: "https://risewithmedia.com/careers",
   },
+  "digital-marketing": {
+    title: "Digital Marketing Growth Engine Funnel | Rise With Media",
+    description: "Explore Rise With Media's 6-stage Digital Marketing Growth Engine: Growth Strategy, Content & Media, Performance Marketing, Sales Funnels, Marketing Automation, and Digital Infrastructure.",
+    keywords: "digital marketing funnel, growth strategy Krishnagiri, performance marketing agency, sales funnels, WhatsApp marketing automation, digital infrastructure Rise With Media",
+    canonical: "https://risewithmedia.com/digital-marketing",
+  },
   "service-content-social": {
     title: "Social Media Marketing & Instagram Reels Agency Krishnagiri | Rise With Media",
     description: "Build a dominant social media brand in Krishnagiri & Hosur. Viral Instagram reel production, video editing, social media management, and content strategy.",
@@ -113,7 +120,7 @@ export const getPageFromUrl = () => {
   // Check pathname first
   const pathname = window.location.pathname.replace(/^\/+|\/+$/g, "");
   if (!pathname || pathname === "home") return "home";
-  if (["works", "clients", "contact", "softwares", "careers"].includes(pathname)) return pathname;
+  if (["works", "clients", "contact", "softwares", "careers", "digital-marketing"].includes(pathname)) return pathname;
   if (pathname === "services/content-social" || pathname === "service-content-social") return "service-content-social";
   if (pathname === "services/websites-funnels" || pathname === "service-websites-funnels") return "service-websites-funnels";
   if (pathname === "services/performance-marketing" || pathname === "service-performance-marketing") return "service-performance-marketing";
@@ -122,7 +129,7 @@ export const getPageFromUrl = () => {
   // Check hash fallback for backward compatibility
   const hash = window.location.hash.replace("#", "").replace(/^\/+|\/+$/g, "");
   if (hash) {
-    if (["home", "works", "clients", "contact", "softwares", "careers"].includes(hash) || servicesData[hash]) {
+    if (["home", "works", "clients", "contact", "softwares", "careers", "digital-marketing"].includes(hash) || servicesData[hash]) {
       return hash;
     }
   }
@@ -209,6 +216,8 @@ export default function App() {
         return <Clients setPage={setPage} />;
       case "careers":
         return <Careers setPage={setPage} />;
+      case "digital-marketing":
+        return <DigitalMarketingFunnel setPage={setPage} />;
       case "contact":
         return (
           <Contact
@@ -228,6 +237,7 @@ export default function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={page}
+            className="relative"
             variants={pageVariants}
             initial="initial"
             animate="animate"

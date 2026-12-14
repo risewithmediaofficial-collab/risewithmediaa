@@ -69,11 +69,11 @@ export default function Footer({ setPage }) {
                 alt="Rise With Media Official Logo"
                 className="h-10 w-10 sm:h-11 sm:w-11 object-contain group-hover:scale-105 transition-transform"
               />
-              <span className="text-xl sm:text-2xl font-black tracking-tight font-['League_Spartan'] text-black leading-none">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight font-['Outfit'] text-black leading-none">
                 Rise With <span className="text-[#12b7d4]">Media</span>
               </span>
             </a>
-            <span className="text-[11px] sm:text-xs font-semibold text-[#666666] font-['League_Spartan'] tracking-widest uppercase select-none">
+            <span className="text-xs font-medium text-[#666666] font-['Manrope'] tracking-wide select-none">
               Plan · Create · Grow
             </span>
           </div>
@@ -117,8 +117,8 @@ export default function Footer({ setPage }) {
           
           {/* Services Section with Sleek Rounded Pills */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
-            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.18em] text-[#888888] shrink-0">
-              SERVICES
+            <span className="text-xs font-semibold tracking-wide text-[#888888] font-['Outfit'] shrink-0">
+              Services
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl">
               {serviceLinks.map((s) => (

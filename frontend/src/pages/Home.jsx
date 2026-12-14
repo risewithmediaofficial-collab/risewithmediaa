@@ -1,9 +1,12 @@
 import { useRef, useState } from "react";
-import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import ScrollSection, { rushEase } from "../components/ScrollSection";
 import GravityDotsCanvas from "../components/GravityDotsCanvas";
 import ViewportVideo from "../components/ViewportVideo";
+import RevenueMotive, { HeroMixingTitle } from "../components/RevenueMotive";
+import ServiceStackSection from "../components/ServiceStackSection";
+import { ResultsSvgStickers } from "../components/ServiceStackIllustrations";
 import { getUrlForPage, handleSpaClick } from "../routes";
 import { logoColumns } from "../data/clientLogos";
 
@@ -25,7 +28,7 @@ const clientReels = [
     id: 1,
     tag: "Creators x Brands",
     title: "Saran Tiles",
-    subTag: "REELS",
+    subTag: "Reels",
     src: reel1,
     badge: null,
   },
@@ -33,7 +36,7 @@ const clientReels = [
     id: 2,
     tag: "Viral Reach",
     title: "Client Campaign Film",
-    subTag: "REELS",
+    subTag: "Reels",
     src: reel2,
     badge: null,
   },
@@ -41,7 +44,7 @@ const clientReels = [
     id: 3,
     tag: "Hospitality",
     title: "Social Growth Reel",
-    subTag: "REELS",
+    subTag: "Reels",
     src: reel3,
     badge: "Rise Media",
   },
@@ -49,7 +52,7 @@ const clientReels = [
     id: 4,
     tag: "Campus Growth",
     title: "Performance Creative",
-    subTag: "REELS",
+    subTag: "Reels",
     src: reel4,
     badge: null,
   },
@@ -57,88 +60,11 @@ const clientReels = [
     id: 5,
     tag: "Brand Story",
     title: "Latest Client Reel",
-    subTag: "REELS",
+    subTag: "Reels",
     src: reel5,
     badge: "Rise Media",
   },
 ];
-
-// Agency Capabilities Skills List with Static Stickers (Zero-Lag Optimized)
-const flolapoSkills = [
-  {
-    id: 1,
-    title: "Digital Marketing",
-    sticker: {
-      text: "10x ROI Ads",
-      icon: "🚀",
-      badgeClass: "bg-[#12b7d4]/15 border-[#12b7d4]/50 text-[#12b7d4]",
-      rotation: "sm:-rotate-2",
-    },
-  },
-  {
-    id: 2,
-    title: "Social Media Management",
-    sticker: {
-      text: "Viral Reach",
-      icon: "📱",
-      badgeClass: "bg-[#38bdf8]/15 border-[#38bdf8]/50 text-[#38bdf8]",
-      rotation: "sm:rotate-2",
-    },
-  },
-  {
-    id: 3,
-    title: "Content Production & Reels",
-    sticker: {
-      text: "4K Viral Reels",
-      icon: "🎬",
-      badgeClass: "bg-[#12b7d4]/15 border-[#12b7d4]/50 text-[#12b7d4]",
-      rotation: "sm:-rotate-2",
-    },
-  },
-  {
-    id: 4,
-    title: "Web Design & Development",
-    sticker: {
-      text: "High-Speed Funnels",
-      icon: "💻",
-      badgeClass: "bg-[#38bdf8]/15 border-[#38bdf8]/50 text-[#38bdf8]",
-      rotation: "sm:rotate-2",
-    },
-  },
-  {
-    id: 5,
-    title: "SaaS & Business Automation",
-    sticker: {
-      text: "Smart Automation",
-      icon: "⚙️",
-      badgeClass: "bg-[#12b7d4]/15 border-[#12b7d4]/50 text-[#12b7d4]",
-      rotation: "sm:-rotate-2",
-    },
-  },
-];
-
-// Zero-Lag Skill Row (Instant Render, Pure CSS Hover Transitions, No Heavy Scroll Observers/Filters)
-function FlolapoSkillRow({ skill, onClick }) {
-  return (
-    <div
-      onClick={onClick}
-      className="cursor-pointer select-none py-3 sm:py-3.5 md:py-4 group w-full flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4"
-    >
-      {/* Crisp Typography Title */}
-      <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-[2.35rem] xl:text-[2.85rem] leading-tight uppercase tracking-[-0.015em] text-center font-bold font-['Outfit'] whitespace-normal sm:whitespace-nowrap text-[#12b7d4] group-hover:text-[#38bdf8] transition-colors duration-150">
-        {skill.title}
-      </h3>
-
-      {/* Lightweight Agency Sticker */}
-      <div
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold uppercase tracking-wider border ${skill.sticker.badgeClass} ${skill.sticker.rotation} select-none pointer-events-none transition-transform duration-150 sm:group-hover:rotate-0`}
-      >
-        <span className="text-xs sm:text-sm">{skill.sticker.icon}</span>
-        <span className="tracking-wide">{skill.sticker.text}</span>
-      </div>
-    </div>
-  );
-}
 
 export default function Home({ setPage }) {
   const heroRef = useRef(null);
@@ -180,15 +106,6 @@ export default function Home({ setPage }) {
   const [formStatus, setFormStatus] = useState("idle");
 
   const testimonials = [
-    {
-      author: "Ahkila",
-      initial: "A",
-      role: "Founder, Krin Brin School",
-      brand: "Krin Brin School",
-      quote:
-        "Scaled from 0 to 4L monthly revenue in 3 months. Outstanding execution.",
-      avatarBg: "from-[#12b7d4] to-[#0284c7]",
-    },
     {
       author: "Saranya",
       initial: "S",
@@ -286,64 +203,37 @@ export default function Home({ setPage }) {
                 fetchPriority="high"
                 className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain group-hover:scale-105 transition-transform"
               />
-              <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black tracking-tight text-[#000000] font-['League_Spartan'] leading-none">
+              <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-none">
                 Rise With <span className="text-[#12b7d4]">Media</span>
               </span>
             </div>
           </motion.div>
 
-          {/* Main Display Headline — Split Left/Right Merge Animation */}
-          <div className="max-w-4xl mx-auto mb-8">
+          {/* Main Display Headline — 0.5s Text Mix alternating Hero Motto & Revenue Motive */}
+          <div className="max-w-5xl mx-auto mb-8">
+            <HeroMixingTitle />
 
-            {/* Line 1: “MARKETING THAT WORKS WHILE YOU SNOOZE” */}
-            <div className="overflow-hidden flex flex-wrap justify-center leading-[1.08]">
-              {/* LEFT HALF */}
-              <motion.span
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.01 }}
-                transition={{ duration: 0.5, ease: rushEase }}
-                className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-bold uppercase tracking-[-0.02em] text-[#000000] font-['Outfit'] inline-block pr-[0.18em]"
-              >
-                “MARKETING THAT WORKS
-              </motion.span>
-              {/* RIGHT HALF */}
-              <motion.span
-                initial={{ opacity: 0, x: 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.01 }}
-                transition={{ duration: 0.5, ease: rushEase }}
-                className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-bold uppercase tracking-[-0.02em] text-[#000000] font-['Outfit'] inline-block"
-              >
-                WHILE YOU SNOOZE”
-              </motion.span>
-            </div>
-
-            {/* Subtitle: “Not just ↔ visible, Memorable.” */}
-            <div className="overflow-visible flex flex-wrap justify-center items-baseline mt-3 gap-x-3 sm:gap-x-4 pb-2 pt-1">
-              {/* LEFT HALF */}
+            {/* Subtitle: Not just visible, Memorable. */}
+            <div className="overflow-visible flex flex-wrap justify-center items-baseline mt-3 gap-x-1.5 sm:gap-x-2 pb-2 pt-1">
               <motion.span
                 initial={{ opacity: 0, x: -25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.01 }}
                 transition={{ duration: 0.45, ease: rushEase }}
-                className="font-script text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-[#000000] inline-flex items-baseline"
+                className="font-['Manrope'] font-medium text-lg sm:text-xl md:text-2xl text-[#444444]"
               >
-                <span>Not</span>
-                <span className="inline-block ml-2.5 sm:ml-3.5 md:ml-4.5">just</span>
+                Not just
               </motion.span>
-              {/* RIGHT HALF */}
               <motion.span
                 initial={{ opacity: 0, x: 25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.01 }}
                 transition={{ duration: 0.45, ease: rushEase }}
-                className="font-script text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-[#000000] inline-block"
+                className="font-['Manrope'] font-medium text-lg sm:text-xl md:text-2xl text-[#444444]"
               >
-                <span className="text-[#12b7d4]">visible,</span> Memorable.
+                <span className="text-[#12b7d4] font-semibold">visible,</span> Memorable.
               </motion.span>
             </div>
-
           </div>
 
           {/* Sub-Hero CTAs */}
@@ -357,14 +247,14 @@ export default function Home({ setPage }) {
             <a
               href={getUrlForPage("contact")}
               onClick={(e) => handleSpaClick(e, "contact", setPage)}
-              className="btn-rush-black cursor-pointer text-xs uppercase tracking-wider px-9 py-4 shadow-sm hover:bg-[#12b7d4] hover:text-white transition-all hover:scale-105 active:scale-95"
+              className="btn-rush-black cursor-pointer text-xs sm:text-sm font-['Outfit'] font-semibold px-9 py-4 shadow-sm hover:bg-[#12b7d4] hover:text-white transition-all hover:scale-105 active:scale-95"
             >
               Get Started
             </a>
             <a
               href={getUrlForPage("works")}
               onClick={(e) => handleSpaClick(e, "works", setPage)}
-              className="btn-rush-cyan cursor-pointer text-xs uppercase tracking-wider px-9 py-4 shadow-sm hover:scale-105 active:scale-95"
+              className="btn-rush-cyan cursor-pointer text-xs sm:text-sm font-['Outfit'] font-semibold px-9 py-4 shadow-sm hover:scale-105 active:scale-95"
             >
               View Case Studies
             </a>
@@ -374,48 +264,9 @@ export default function Home({ setPage }) {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────
-          SECTION 2: WHAT WE DO (Fast, Zero-Lag Capabilities Section)
+          SECTION 2: WHAT WE COVER (Flolapo-Style Sticky Stacking Cards)
       ───────────────────────────────────────────────────────────────── */}
-      <section
-        className="section-fullscreen bg-[#000000] text-white py-12 sm:py-16 md:py-20 relative overflow-hidden border-b border-neutral-900"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 12% 30%, rgba(18, 183, 212, 0.14), transparent 45%), radial-gradient(circle at 88% 75%, rgba(2, 132, 199, 0.14), transparent 45%)",
-        }}
-      >
-        <div className="rush-container relative z-10 w-full flex flex-col items-center">
-
-          {/* Header Tag */}
-          <div className="text-center mb-6 sm:mb-8 md:mb-10">
-            <span className="tag-bubble-cyan inline-block">
-              What We Cover
-            </span>
-          </div>
-
-          {/* Skills Vertical Stack with Agency Stickers */}
-          <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2 max-w-7xl mx-auto w-full">
-            {flolapoSkills.map((skill) => (
-              <FlolapoSkillRow
-                key={skill.id}
-                skill={skill}
-                onClick={() => setPage("contact")}
-              />
-            ))}
-          </div>
-
-          {/* Micro CTA Button */}
-          <div className="text-center mt-8 sm:mt-10">
-            <a
-              href={getUrlForPage("contact")}
-              onClick={(e) => handleSpaClick(e, "contact", setPage)}
-              className="btn-rush-cyan text-xs uppercase tracking-wider px-8 py-3.5 cursor-pointer shadow-lg hover:scale-105 active:scale-95 font-bold font-['Outfit']"
-            >
-              Start A Project With Us →
-            </a>
-          </div>
-
-        </div>
-      </section>
+      <ServiceStackSection setPage={setPage} />
 
       {/* ─────────────────────────────────────────────────────────────────
           SECTION 3: OUR WORKS (Tilted Video Cards with Stroke Text Blend)
@@ -428,14 +279,14 @@ export default function Home({ setPage }) {
         {/* Background "RISE WITH MEDIA" Stroke Text Blend (Reference UI Style - GPU Accelerated) */}
         <div className="ambient-glow absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
           <span
-            className="text-[5.5rem] sm:text-[10rem] md:text-[14rem] lg:text-[17rem] font-black uppercase tracking-tight whitespace-nowrap leading-none select-none opacity-20 transform-gpu"
+            className="text-[5.5rem] sm:text-[10rem] md:text-[14rem] lg:text-[17rem] font-bold tracking-tight whitespace-nowrap leading-none select-none opacity-20 transform-gpu"
             style={{
               fontFamily: "'Outfit', sans-serif",
               WebkitTextStroke: "2px rgba(0, 0, 0, 0.35)",
               color: "transparent",
             }}
           >
-            RISE WITH MEDIA
+            Rise With Media
           </span>
         </div>
 
@@ -457,7 +308,7 @@ export default function Home({ setPage }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.45, ease: rushEase }}
-              className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-[#000000] font-['Outfit'] leading-tight mb-2"
+              className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-tight mb-2"
             >
               Works That <span className="text-[#12b7d4]">Captivate</span>
             </motion.h2>
@@ -466,7 +317,7 @@ export default function Home({ setPage }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.45, ease: rushEase }}
-              className="font-script text-lg sm:text-xl md:text-2xl text-[#12b7d4]"
+              className="font-['Manrope'] font-medium text-sm sm:text-base md:text-lg text-[#555555]"
             >
               High-converting short-form creative, viral reels & brand storytelling.
             </motion.p>
@@ -535,17 +386,17 @@ export default function Home({ setPage }) {
 
                       {/* Optional Circular Brand Badge */}
                       {reel.badge && (
-                        <div className="absolute bottom-5 right-4 w-12 h-12 rounded-full bg-[#12b7d4] border-2 border-white flex items-center justify-center text-white text-[9px] font-black uppercase text-center shadow-lg p-1 select-none pointer-events-none">
+                        <div className="absolute bottom-5 right-4 w-12 h-12 rounded-full bg-[#12b7d4] border-2 border-white flex items-center justify-center text-white text-[9px] font-bold font-['Outfit'] text-center shadow-lg p-1 select-none pointer-events-none">
                           {reel.badge}
                         </div>
                       )}
 
                       {/* Overlay Text Inside Card */}
                       <div className={`absolute bottom-5 left-5 text-white pointer-events-none ${reel.badge ? "right-18" : "right-5"}`}>
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
+                        <span className="text-[10px] font-semibold tracking-wide text-[#12b7d4] bg-black/60 px-2 py-0.5 rounded-md mb-1.5 inline-block">
                           {reel.tag}
                         </span>
-                        <h4 className="font-black text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
+                        <h4 className="font-bold text-lg sm:text-xl text-white leading-tight font-['Outfit'] drop-shadow-md">
                           {reel.title}
                         </h4>
                       </div>
@@ -553,7 +404,7 @@ export default function Home({ setPage }) {
                     </motion.div>
 
                     {/* Caption Under Card */}
-                    <span className="text-xs font-black uppercase tracking-[0.25em] text-[#777777] mt-2.5 sm:mt-3">
+                    <span className="text-xs font-semibold tracking-widest text-[#777777] font-['Outfit'] mt-2.5 sm:mt-3">
                       {reel.subTag}
                     </span>
                   </motion.div>
@@ -604,7 +455,7 @@ export default function Home({ setPage }) {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#888888]">
+                <span className="text-[11px] font-semibold tracking-wider text-[#888888]">
                   Reel 0{activeReelIndex + 1} / 0{clientReels.length}
                 </span>
                 <span className="text-xs text-[#bbbbbb]">•</span>
@@ -619,64 +470,80 @@ export default function Home({ setPage }) {
       </ScrollSection>
 
       {/* ─────────────────────────────────────────────────────────────────
-          SECTION 4: RESULTS SPEAK LOUDER (Direct Impact Banner - Zero Images)
+          SECTION 4: RESULTS SPEAK LOUDER (Left-Aligned + Editorial SVG Stickers)
       ───────────────────────────────────────────────────────────────── */}
       <ScrollSection fullScreen className="bg-white py-12 sm:py-16 border-b border-[#eaeaea] relative overflow-hidden">
 
         {/* Ambient Blur Color Effect (GPU Accelerated) */}
-        <div className="ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[320px] bg-gradient-to-r from-[#12b7d4]/18 via-[#38bdf8]/12 to-transparent rounded-full blur-[60px] pointer-events-none" />
+        <div className="ambient-glow absolute top-1/2 left-0 -translate-y-1/2 w-[550px] h-[340px] bg-gradient-to-r from-[#12b7d4]/15 via-[#38bdf8]/10 to-transparent rounded-full blur-[60px] pointer-events-none" />
 
-        <div className="rush-container text-center max-w-4xl mx-auto relative z-10">
+        <div className="rush-container relative z-10 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.4, ease: rushEase }}
-            className="tag-bubble-cyan mb-4 inline-block"
-          >
-            Proven Track Record
-          </motion.span>
+            {/* Left Column: Left-Aligned Headline, Copy & CTA */}
+            <div className="lg:col-span-6 flex flex-col items-start text-left">
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.4, ease: rushEase }}
+                className="tag-bubble-cyan mb-4 inline-block"
+              >
+                Proven Track Record
+              </motion.span>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45, ease: rushEase }}
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-black uppercase tracking-tight text-[#000000] leading-[0.95] font-['Outfit'] mb-6"
-          >
-            RESULTS<br />
-            SPEAK<br />
-            <span className="text-[#12b7d4]">LOUDER</span>
-          </motion.h2>
+              <motion.h2
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.45, ease: rushEase }}
+                className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-bold tracking-tight text-[#000000] leading-[0.98] font-['Outfit'] mb-6"
+              >
+                Results<br />
+                Speak<br />
+                <span className="text-[#12b7d4]">Louder</span>
+              </motion.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45, ease: rushEase }}
-            className="font-script text-xl sm:text-2xl md:text-3xl text-[#12b7d4] mb-8"
-          >
-            Real bottom-line growth, viral traction & market dominance.
-          </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.45, ease: rushEase }}
+                className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-8 max-w-lg"
+              >
+                Real bottom-line growth, viral traction & market dominance.
+              </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.4, ease: rushEase }}
-            className="flex flex-wrap items-center justify-center gap-4"
-          >
-            <a
-              href={getUrlForPage("works")}
-              onClick={(e) => handleSpaClick(e, "works", setPage)}
-              className="btn-rush-black text-xs sm:text-sm uppercase tracking-wider px-9 py-4 cursor-pointer hover:bg-[#12b7d4] hover:text-white transition-all shadow-md hover:scale-105 active:scale-95 font-bold flex items-center gap-2"
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.4, ease: rushEase }}
+                className="flex flex-wrap items-center justify-start gap-4"
+              >
+                <a
+                  href={getUrlForPage("works")}
+                  onClick={(e) => handleSpaClick(e, "works", setPage)}
+                  className="btn-rush-black text-xs sm:text-sm font-['Outfit'] font-semibold px-9 py-4 cursor-pointer hover:bg-[#12b7d4] hover:text-white transition-all shadow-md hover:scale-105 active:scale-95 flex items-center gap-2"
+                >
+                  <span>View In Case Studies</span>
+                  <span className="text-[#12b7d4] group-hover:text-white">→</span>
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Right Column: Editorial SVG Stickers */}
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.5, ease: rushEase }}
+              className="lg:col-span-6 flex items-center justify-center lg:justify-end"
             >
-              <span>View In Case Studies</span>
-              <span className="text-[#12b7d4] group-hover:text-white">→</span>
-            </a>
-          </motion.div>
+              <ResultsSvgStickers />
+            </motion.div>
 
+          </div>
         </div>
       </ScrollSection>
 
@@ -702,7 +569,7 @@ export default function Home({ setPage }) {
               <span className="tag-bubble-cyan mb-4 inline-block w-fit">
                 Client Partners
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-black uppercase tracking-tight text-[#000000] leading-[0.95] font-['Outfit'] mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-[#000000] leading-[0.98] font-['Outfit'] mb-4">
                 Trusted by<br />
                 Top <span className="text-[#12b7d4]">Brands</span>
               </h2>
@@ -713,7 +580,7 @@ export default function Home({ setPage }) {
                 <a
                   href={getUrlForPage("clients")}
                   onClick={(e) => handleSpaClick(e, "clients", setPage)}
-                  className="text-xs sm:text-sm font-bold uppercase tracking-wider text-black hover:text-[#12b7d4] transition-colors inline-flex items-center gap-2 group cursor-pointer"
+                  className="text-xs sm:text-sm font-semibold font-['Outfit'] text-black hover:text-[#12b7d4] transition-colors inline-flex items-center gap-2 group cursor-pointer"
                 >
                   <span>Explore All Clients</span>
                   <span className="group-hover:translate-x-1 transition-transform text-[#12b7d4]">→</span>
@@ -783,7 +650,7 @@ export default function Home({ setPage }) {
               <span className="tag-bubble bg-[#12b7d4] text-white mb-4">
                 Testimonials
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white font-['Outfit']">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-['Outfit']">
                 Our Satisfied<br /><span className="text-[#12b7d4]">Clients</span>
               </h2>
             </div>
@@ -825,7 +692,7 @@ export default function Home({ setPage }) {
                     <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                   </div>
 
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#12b7d4] mb-3 block">
+                  <span className="text-xs font-semibold tracking-wider text-[#12b7d4] mb-3 block">
                     {testimonials[activeReview].brand}
                   </span>
 
@@ -870,10 +737,11 @@ export default function Home({ setPage }) {
           <div className="max-w-4xl mx-auto">
 
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white mb-3 font-['Outfit']">
+              <RevenueMotive variant="dark" className="mb-4" />
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3 font-['Outfit']">
                 Let’s Build Something <span className="text-[#12b7d4]">Great</span>
               </h2>
-              <p className="font-script text-xl sm:text-2xl md:text-3xl text-[#12b7d4]">
+              <p className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#12b7d4]">
                 Tell us about your brand and let’s make big things happen.
               </p>
             </div>
@@ -931,7 +799,7 @@ export default function Home({ setPage }) {
 
               {/* Services Checkboxes (The Rush Republic Style) */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-[#aaaaaa] mb-3">
+                <label className="block text-xs font-semibold tracking-wide text-[#aaaaaa] font-['Outfit'] mb-3">
                   Select Services Needed:
                 </label>
                 <div className="flex flex-wrap gap-2.5">
@@ -969,7 +837,7 @@ export default function Home({ setPage }) {
                 <button
                   type="submit"
                   disabled={formStatus === "submitting"}
-                  className="btn-rush-cyan w-full py-4 text-sm uppercase tracking-wider font-black cursor-pointer shadow-lg"
+                  className="btn-rush-cyan w-full py-4 text-sm font-semibold font-['Outfit'] cursor-pointer shadow-lg"
                 >
                   {formStatus === "submitting" ? "Sending..." : "Let's Dominate →"}
                 </button>
