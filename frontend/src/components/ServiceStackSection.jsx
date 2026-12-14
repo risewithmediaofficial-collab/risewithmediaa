@@ -121,7 +121,7 @@ function StackingServiceCard({
           transformOrigin: "top center",
           willChange: "transform",
         }}
-        className={`relative w-full rounded-[26px] sm:rounded-[34px] border ${item.borderClass} ${item.bgClass} text-white shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden cursor-pointer group select-none min-h-[360px] sm:min-h-[430px] lg:min-h-[460px] flex flex-col justify-between p-5 sm:p-8 lg:p-10`}
+        className={`relative w-full rounded-xl sm:rounded-2xl border ${item.borderClass} ${item.bgClass} text-white shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden cursor-pointer group select-none min-h-[360px] sm:min-h-[430px] lg:min-h-[460px] flex flex-col justify-between p-5 sm:p-8 lg:p-10`}
       >
         {/* Top Row: Step Number + Sticker Pill + CTA */}
         <div className="relative z-20 flex items-center justify-between gap-3">
@@ -204,29 +204,31 @@ export default function ServiceStackSection({ setPage }) {
             Scroll through our core revenue pillars — click any card to explore details.
           </p>
         </div>
+      </div>
 
-        {/* Sticky Stacking Cards Container */}
-        <div
-          ref={containerRef}
-          className="relative max-w-5xl mx-auto pb-8 sm:pb-14"
-        >
-          {stackServices.map((item, idx) => {
-            const targetScale = 1 - (stackServices.length - 1 - idx) * 0.032;
-            return (
-              <StackingServiceCard
-                key={item.id}
-                item={item}
-                index={idx}
-                total={stackServices.length}
-                progress={scrollYProgress}
-                targetScale={targetScale}
-                isMobile={isMobile}
-                onSelect={handleSelect}
-              />
-            );
-          })}
-        </div>
+      {/* Sticky Stacking Cards Container (Wider across Mobile & Desktop) */}
+      <div
+        ref={containerRef}
+        className="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pb-8 sm:pb-14"
+      >
+        {stackServices.map((item, idx) => {
+          const targetScale = 1 - (stackServices.length - 1 - idx) * 0.032;
+          return (
+            <StackingServiceCard
+              key={item.id}
+              item={item}
+              index={idx}
+              total={stackServices.length}
+              progress={scrollYProgress}
+              targetScale={targetScale}
+              isMobile={isMobile}
+              onSelect={handleSelect}
+            />
+          );
+        })}
+      </div>
 
+      <div className="rush-container relative z-10 w-full">
         {/* Bottom Micro CTA */}
         <div className="text-center mt-8 sm:mt-12">
           <button

@@ -134,12 +134,10 @@ export default function Footer({ setPage }) {
             </div>
           </div>
 
-          {/* Local Authority Footprint Chip */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs text-[#555555] font-medium bg-[#fafafa] border border-[#eeeeee] rounded-full py-2 px-4.5 text-center max-w-full">
+          {/* Local Location */}
+          <div className="inline-flex items-center justify-center gap-1.5 text-xs text-[#555555] font-medium text-center">
             <span className="text-sm">📍</span>
-            <span className="font-semibold text-black">164A, Thiruvannamalai Rd, Krishnagiri, Tamil Nadu 635001</span>
-            <span className="text-[#999999] hidden sm:inline">•</span>
-            <span className="text-[#666666]">Serving Hosur, Dharmapuri, Salem, Bengaluru &amp; Pan-India</span>
+            <span className="font-semibold text-black">Krishnagiri, Hosur</span>
           </div>
 
         </div>
