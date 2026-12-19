@@ -496,21 +496,21 @@ Sent via: risewithmedia.com/careers
       {/* ─────────────────────────────────────────────────────────────────
           HERO SECTION (Clean, spacious, professional agency aesthetic)
       ───────────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 overflow-hidden border-b border-neutral-100 bg-white">
+      <section className="relative pt-24 pb-10 sm:pt-28 sm:pb-14 md:pt-40 md:pb-24 overflow-hidden border-b border-neutral-100 bg-white">
         {/* Subtle Canvas Dot Grid */}
         <GravityDotsCanvas />
 
         {/* Ambient Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#12b7d4]/10 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="rush-container relative z-10 w-full text-center">
+        <div className="rush-container relative z-10 w-full text-left md:text-center">
           
           {/* Tagline Pill */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="mb-5 inline-block"
+            className="mb-4 md:mb-5 inline-block"
           >
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12b7d4]/10 border border-[#12b7d4]/30 text-xs font-semibold text-[#087f94] font-['Outfit']">
               <span className="w-2 h-2 rounded-full bg-[#12b7d4] animate-pulse" />
@@ -523,7 +523,7 @@ Sent via: risewithmedia.com/careers
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: rushEase }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-[1.08] max-w-4xl mx-auto mb-6"
+            className="text-[1.75rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-[1.1] md:leading-[1.08] max-w-4xl md:mx-auto mb-4 md:mb-6"
           >
             Build Your Career. <br className="hidden sm:inline" />
             Create Something <span className="text-[#12b7d4]">Extraordinary.</span>
@@ -534,12 +534,12 @@ Sent via: risewithmedia.com/careers
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: rushEase }}
-            className="text-neutral-600 text-base sm:text-lg md:text-xl font-normal max-w-2xl mx-auto mb-6 leading-relaxed font-['Manrope']"
+            className="text-neutral-600 text-sm sm:text-lg md:text-xl font-normal max-w-2xl md:mx-auto mb-5 md:mb-6 leading-relaxed font-['Manrope']"
           >
             At RiseWithMedia, creativity meets technology. Join our passionate team of video editors, developers, and creators who turn bold ideas into high-impact digital experiences.
           </motion.p>
 
-          <div className="mb-7">
+          <div className="mb-6 md:mb-7 flex justify-start md:justify-center">
             <RevenueMotive variant="inline" />
           </div>
 
@@ -548,7 +548,7 @@ Sent via: risewithmedia.com/careers
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3, ease: rushEase }}
-            className="flex flex-wrap items-center justify-center gap-3.5"
+            className="flex flex-wrap items-center justify-start md:justify-center gap-3 sm:gap-3.5"
           >
             <button
               onClick={scrollToRoles}

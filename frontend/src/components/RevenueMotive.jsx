@@ -52,7 +52,7 @@ export function HeroMixingTitle() {
     <div
       onClick={() => setActiveSlide((prev) => (prev + 1) % HERO_HEADLINES.length)}
       title="Revenue Based Digital Marketing Agency"
-      className="cursor-pointer select-none min-h-[76px] sm:min-h-[106px] md:min-h-[120px] lg:min-h-[136px] flex flex-col items-center justify-center"
+      className="cursor-pointer select-none min-h-[68px] sm:min-h-[96px] md:min-h-[120px] lg:min-h-[136px] flex flex-col items-start md:items-center justify-center"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.h1
@@ -61,7 +61,7 @@ export function HeroMixingTitle() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.1, ease: "easeInOut" }}
-          className="leading-[1.08] text-2xl sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.55rem] font-bold tracking-[-0.02em] text-[#000000] font-['Outfit'] text-center"
+          className="leading-[1.1] md:leading-[1.08] text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.1rem] xl:text-[3.55rem] font-bold tracking-[-0.02em] text-[#000000] font-['Outfit'] text-left md:text-center"
         >
           <span className="block">{current.line1}</span>
           <span className="block mt-1">{current.line2}</span>

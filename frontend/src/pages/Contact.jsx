@@ -107,17 +107,19 @@ export default function Contact({ initialService = "" }) {
         <div className="rush-container relative z-10 w-full">
 
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="text-left md:text-center max-w-3xl md:mx-auto mb-8 sm:mb-10">
             <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-2.5 inline-block">
               Let's Talk Business
             </ScrollText>
-            <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-[#000000] font-['Outfit'] mb-2">
+            <ScrollText as="h1" direction="up" delay={0.08} className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold tracking-tight text-[#000000] font-['Outfit'] leading-[1.1] md:leading-[1.08] mb-2">
               Let’s Build Something <span className="text-[#12b7d4]">Great</span>
             </ScrollText>
-            <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-4">
+            <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-sm sm:text-lg md:text-xl text-[#555555] mb-4">
               Tell us about your brand and let’s make big things happen.
             </ScrollText>
-            <RevenueMotive variant="inline" />
+            <div className="flex justify-start md:justify-center">
+              <RevenueMotive variant="inline" />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

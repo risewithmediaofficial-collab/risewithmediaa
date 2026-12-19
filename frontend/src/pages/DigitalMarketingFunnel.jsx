@@ -76,7 +76,7 @@ export default function DigitalMarketingFunnel({ setPage }) {
   const activeStage = growthFunnelStages[activeIndex] || growthFunnelStages[0];
 
   return (
-    <main className="bg-[#f5f7f8] pt-20 sm:pt-[88px] min-h-screen lg:h-screen flex items-center relative overflow-hidden">
+    <main className="bg-[#f5f7f8] pt-20 sm:pt-[88px] md:min-h-screen lg:h-screen md:flex md:items-center relative overflow-hidden">
       <div className="rush-container w-full py-5 sm:py-6 lg:py-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center max-w-6xl mx-auto">
 

@@ -148,23 +148,23 @@ export default function Softwares({ setPage }) {
         {/* Ambient Blur Color Effect */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[300px] bg-[#12b7d4]/15 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="rush-container text-center max-w-3xl mx-auto relative z-10">
+        <div className="rush-container text-left md:text-center max-w-3xl md:mx-auto relative z-10">
           <ScrollText as="span" direction="up" delay={0} className="tag-bubble-cyan mb-3 inline-block">
             Proprietary SaaS
           </ScrollText>
-          <ScrollText as="h1" direction="up" delay={0.08} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#000000] font-['Outfit'] mb-2.5">
+          <ScrollText as="h1" direction="up" delay={0.08} className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#000000] font-['Outfit'] leading-[1.1] md:leading-[1.08] mb-2.5">
             SaaS & <span className="text-[#12b7d4]">Softwares</span>
           </ScrollText>
-          <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#555555] mb-5">
+          <ScrollText as="p" direction="up" delay={0.16} className="font-['Manrope'] font-medium text-sm sm:text-lg md:text-xl text-[#555555] mb-4 sm:mb-5">
             Cloud operating systems built for scale.
           </ScrollText>
 
-          <div className="mb-5">
+          <div className="mb-5 flex justify-start md:justify-center">
             <RevenueMotive variant="inline" />
           </div>
 
           {/* 1st in list: Available SaaS Platforms */}
-          <ScrollText as="div" direction="up" delay={0.24} className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <ScrollText as="div" direction="up" delay={0.24} className="flex flex-wrap items-center justify-start md:justify-center gap-2.5 sm:gap-3 pt-2">
             <span className="text-xs font-semibold tracking-wide text-[#888888] font-['Outfit'] mr-1">
               Available SaaS:
             </span>

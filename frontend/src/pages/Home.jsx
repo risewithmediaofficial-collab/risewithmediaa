@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import emailjs from "@emailjs/browser";
+import { ArrowUpRight } from "lucide-react";
 import ScrollSection, { rushEase } from "../components/ScrollSection";
 import GravityDotsCanvas from "../components/GravityDotsCanvas";
 import ViewportVideo from "../components/ViewportVideo";
 import RevenueMotive, { HeroMixingTitle } from "../components/RevenueMotive";
 import ServiceStackSection from "../components/ServiceStackSection";
 import { ResultsSvgStickers } from "../components/ServiceStackIllustrations";
+import { TestimonialsSection } from "@/components/ui/testimonials-3";
 import { getUrlForPage, handleSpaClick } from "../routes";
 import { logoColumns } from "../data/clientLogos";
 
@@ -16,11 +17,6 @@ import reel2 from "../assets/clientvideos/WhatsApp Video 2026-10-26 at 1.56.35 P
 import reel3 from "../assets/clientvideos/WhatsApp Video 2026-10-26 at 2.01.33 PM.mp4";
 import reel4 from "../assets/clientvideos/WhatsApp Video 2026-10-26 at 2.02.32 PM.mp4";
 import reel5 from "../assets/clientvideos/WhatsApp Video 2026-10-26 at 2.20.36 PM.mp4";
-
-// EmailJS Configuration
-const EMAILJS_SERVICE_ID = "service_s15r115";
-const EMAILJS_TEMPLATE_ID = "template_hpylv7f";
-const EMAILJS_PUBLIC_KEY = "srGKTSrmIkawAjpyy";
 
 // Client videos are linked on demand so large files never block the initial page load.
 const clientReels = [
@@ -69,7 +65,6 @@ const clientReels = [
 export default function Home({ setPage }) {
   const heroRef = useRef(null);
   const [activeVideoModal, setActiveVideoModal] = useState(null);
-  const [activeReview, setActiveReview] = useState(0);
   const [activeReelIndex, setActiveReelIndex] = useState(0);
   const reelTouchStartX = useRef(0);
 
@@ -94,86 +89,32 @@ export default function Home({ setPage }) {
     }
   };
 
-  // Form State
-  const [formData, setFormData] = useState({
-    name: "",
-    businessName: "",
-    phone: "",
-    email: "",
-    challenge: "",
-    services: [],
-  });
-  const [formStatus, setFormStatus] = useState("idle");
-
   const testimonials = [
     {
-      author: "Saranya",
-      initial: "S",
-      role: "Founder, saranyaelitebridalstudio",
-      brand: "Saranya Elite Bridal Studio",
+      name: "Saranya",
+      role: "Founder",
       quote:
-        "High-intent leads surged within weeks. The WhatsApp automation saved hours.",
-      avatarBg: "from-[#12b7d4] to-[#0ea5c0]",
+        "High-intent leads surged within weeks. The WhatsApp automation saved hours every single day.",
     },
     {
-      author: "Prem Charlesr",
-      initial: "P",
-      role: "Founder, Allinov",
-      brand: "Allinov",
+      name: "Prem Charles",
+      role: "Founder",
       quote:
-        "A completely different caliber of speed, creative quality, and execution.",
-      avatarBg: "from-[#12b7d4] to-[#38bdf8]",
+        "A completely different caliber of speed, creative quality, and execution across every campaign.",
+    },
+    {
+      name: "Meera Krishnan",
+      role: "Director",
+      quote:
+        "Our digital presence went from invisible to booking consistent, qualified revenue every week.",
     },
   ];
-
-  const toggleService = (srv) => {
-    setFormData((prev) => {
-      const exists = prev.services.includes(srv);
-      return {
-        ...prev,
-        services: exists
-          ? prev.services.filter((s) => s !== srv)
-          : [...prev.services, srv],
-      };
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormStatus("submitting");
-
-    const templateParams = {
-      user_name: formData.name,
-      user_email: formData.email,
-      phone: formData.phone,
-      company: formData.businessName,
-      message: `Challenge: ${formData.challenge} | Services: ${formData.services.join(", ")}`,
-    };
-
-    emailjs
-      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY)
-      .then(() => {
-        setFormStatus("success");
-        setFormData({
-          name: "",
-          businessName: "",
-          phone: "",
-          email: "",
-          challenge: "",
-          services: [],
-        });
-      })
-      .catch((err) => {
-        console.error("Form error:", err);
-        setFormStatus("error");
-      });
-  };
 
   return (
     <main className="relative bg-white pt-20 sm:pt-[88px]">
 
       {/* ─────────────────────────────────────────────────────────────────
-          SECTION 1: HERO BANNER (The Rush Republic Open Minimalist Hero)
+          SECTION 1: HERO BANNER (Editorial Full-Screen Hero)
       ───────────────────────────────────────────────────────────────── */}
       <section
         ref={heroRef}
@@ -186,41 +127,41 @@ export default function Home({ setPage }) {
         <div className="ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[750px] h-[300px] sm:h-[380px] bg-gradient-to-tr from-[#12b7d4]/20 via-[#38bdf8]/15 to-transparent rounded-full blur-[60px] pointer-events-none -z-0" />
         <div className="ambient-glow absolute top-4 right-10 w-[300px] h-[300px] bg-[#12b7d4]/10 rounded-full blur-[50px] pointer-events-none" />
 
-        <div className="rush-container text-center relative z-10">
+        <div className="rush-container text-left md:text-center relative z-10">
 
-          {/* Centered Brand Badge & Logo (Hero Section - Enlarged High Impact, No Box Bg) */}
+          {/* Brand Badge & Logo (Left-aligned on mobile, centered on tablet/desktop) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.45, ease: rushEase }}
-            className="flex items-center justify-center mb-6 sm:mb-8"
+            className="flex items-center justify-start md:justify-center mb-5 sm:mb-8"
           >
-            <div className="inline-flex items-center gap-3.5 sm:gap-4 group cursor-default transition-transform">
+            <div className="inline-flex items-center gap-3 sm:gap-4 group cursor-default transition-transform">
               <img
                 src="/logo.png"
                 alt="Rise With Media Official Logo"
                 fetchPriority="high"
-                className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain group-hover:scale-105 transition-transform"
+                className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain group-hover:scale-105 transition-transform"
               />
-              <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-none">
+              <span className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-[#000000] font-['Outfit'] leading-none">
                 Rise With <span className="text-[#12b7d4]">Media</span>
               </span>
             </div>
           </motion.div>
 
           {/* Main Display Headline — 0.5s Text Mix alternating Hero Motto & Revenue Motive */}
-          <div className="max-w-5xl mx-auto mb-8">
+          <div className="max-w-5xl md:mx-auto mb-6 md:mb-8">
             <HeroMixingTitle />
 
             {/* Subtitle: Not just visible, Memorable & Making Money. */}
-            <div className="overflow-visible flex flex-wrap justify-center items-baseline mt-3 gap-x-1.5 sm:gap-x-2 pb-2 pt-1">
+            <div className="overflow-visible flex flex-wrap justify-start md:justify-center items-baseline mt-2.5 sm:mt-3 gap-x-1.5 sm:gap-x-2 pb-1 sm:pb-2 pt-1">
               <motion.span
                 initial={{ opacity: 0, x: -25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.01 }}
                 transition={{ duration: 0.45, ease: rushEase }}
-                className="font-['Manrope'] font-medium text-lg sm:text-xl md:text-2xl text-[#444444]"
+                className="font-['Manrope'] font-medium text-base sm:text-xl md:text-2xl text-[#444444]"
               >
                 Not just
               </motion.span>
@@ -229,7 +170,7 @@ export default function Home({ setPage }) {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.01 }}
                 transition={{ duration: 0.45, ease: rushEase }}
-                className="font-['Manrope'] font-medium text-lg sm:text-xl md:text-2xl text-[#444444]"
+                className="font-['Manrope'] font-medium text-base sm:text-xl md:text-2xl text-[#444444]"
               >
                 <span className="text-[#12b7d4] font-semibold">visible,</span> Memorable &amp; Making Money.
               </motion.span>
@@ -242,19 +183,19 @@ export default function Home({ setPage }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.01 }}
             transition={{ duration: 0.4, ease: rushEase }}
-            className="flex flex-wrap items-center justify-center gap-4 mt-8"
+            className="flex flex-wrap items-center justify-start md:justify-center gap-3 sm:gap-4 mt-6 md:mt-8"
           >
             <a
               href={getUrlForPage("contact")}
               onClick={(e) => handleSpaClick(e, "contact", setPage)}
-              className="btn-rush-black cursor-pointer text-xs sm:text-sm font-['Outfit'] font-semibold px-9 py-4 shadow-sm hover:bg-[#12b7d4] hover:text-white transition-all hover:scale-105 active:scale-95"
+              className="btn-rush-black cursor-pointer text-xs sm:text-sm font-['Outfit'] font-semibold px-6 py-3.5 md:px-9 md:py-4 shadow-sm hover:bg-[#12b7d4] hover:text-white transition-all hover:scale-105 active:scale-95"
             >
               Get Started
             </a>
             <a
               href={getUrlForPage("works")}
               onClick={(e) => handleSpaClick(e, "works", setPage)}
-              className="btn-rush-cyan cursor-pointer text-xs sm:text-sm font-['Outfit'] font-semibold px-9 py-4 shadow-sm hover:scale-105 active:scale-95"
+              className="btn-rush-cyan cursor-pointer text-xs sm:text-sm font-['Outfit'] font-semibold px-6 py-3.5 md:px-9 md:py-4 shadow-sm hover:scale-105 active:scale-95"
             >
               View Case Studies
             </a>
@@ -432,11 +373,10 @@ export default function Home({ setPage }) {
                     <button
                       key={idx}
                       onClick={() => setActiveReelIndex(idx)}
-                      className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                        activeReelIndex === idx
-                          ? "w-8 bg-[#12b7d4]"
-                          : "w-2.5 bg-[#d1d5db] hover:bg-neutral-400"
-                      }`}
+                      className={`h-2.5 rounded-full transition-all cursor-pointer ${activeReelIndex === idx
+                        ? "w-8 bg-[#12b7d4]"
+                        : "w-2.5 bg-[#d1d5db] hover:bg-neutral-400"
+                        }`}
                       aria-label={`Go to reel ${idx + 1}`}
                     />
                   ))}
@@ -602,8 +542,8 @@ export default function Home({ setPage }) {
                     colIdx === 0
                       ? "animate-scroll-up-1"
                       : colIdx === 1
-                      ? "animate-scroll-up-2"
-                      : "animate-scroll-up-3";
+                        ? "animate-scroll-up-2"
+                        : "animate-scroll-up-3";
 
                   // Duplicate logos for seamless infinite -50% translation loop
                   const stream = [...colLogos, ...colLogos];
@@ -638,239 +578,65 @@ export default function Home({ setPage }) {
       {/* ─────────────────────────────────────────────────────────────────
           SECTION 6: OUR SATISFIED CLIENTS (The Rush Republic Dark Section)
       ───────────────────────────────────────────────────────────────── */}
-      <section className="section-fullscreen bg-[#000000] text-white py-10 lg:py-16 overflow-hidden relative">
-
-        {/* Ambient Blur Color Effect (GPU Accelerated) */}
-        <div className="ambient-glow absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#12b7d4]/15 rounded-full blur-[70px] pointer-events-none" />
-
-        <div className="rush-container relative z-10">
-
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-            <div>
-              <span className="tag-bubble bg-[#12b7d4] text-white mb-4">
-                Testimonials
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white font-['Outfit']">
-                Our Satisfied<br /><span className="text-[#12b7d4]">Clients</span>
-              </h2>
-            </div>
-
-            {/* Arrows */}
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setActiveReview((prev) => (prev > 0 ? prev - 1 : testimonials.length - 1))}
-                className="w-12 h-12 rounded-full border border-white/30 text-white hover:bg-[#12b7d4] hover:text-white hover:border-[#12b7d4] flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Previous Review"
-              >
-                ←
-              </button>
-              <button
-                onClick={() => setActiveReview((prev) => (prev < testimonials.length - 1 ? prev + 1 : 0))}
-                className="w-12 h-12 rounded-full bg-[#12b7d4] text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Next Review"
-              >
-                →
-              </button>
-            </div>
+      {/* ─────────────────────────────────────────────────────────────────
+          SECTION 7: TESTIMONIALS (Staggered Architectural Grid)
+      ───────────────────────────────────────────────────────────────── */}
+      <section className="flex w-full items-center justify-center bg-[var(--background)] px-6 py-16 sm:py-24 md:pb-32 text-[var(--foreground)] overflow-hidden border-b border-[var(--border)]">
+        <div className="w-full">
+          <div className="mx-auto mb-10 md:mb-20 max-w-xl text-left md:text-center">
+            <p className="font-medium text-[var(--muted-foreground)] text-xs sm:text-sm uppercase tracking-widest font-['Outfit']">
+              Testimonials
+            </p>
+            <h2 className="mt-3 text-balance font-bold text-3xl tracking-tight sm:text-4xl font-['Outfit'] text-[#0a0a0a]">
+              Loved by <span className="text-[#12b7d4]">growing brands</span>
+            </h2>
+            <p className="mt-3 sm:mt-4 text-[var(--muted-foreground)] text-sm sm:text-base font-['Manrope']">
+              Don&apos;t take our word for it — here&apos;s what our clients have to say.
+            </p>
           </div>
-
-          {/* Testimonial Active Card */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeReview}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: rushEase }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#111111] border border-[#222222] rounded-3xl p-8 sm:p-12"
-            >
-
-              <div className="lg:col-span-8 flex flex-col justify-between">
-                <div>
-                  {/* 5 Stars Rating */}
-                  <div className="flex items-center gap-1.5 mb-5 text-[#12b7d4] text-lg sm:text-xl">
-                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                  </div>
-
-                  <span className="text-xs font-semibold tracking-wider text-[#12b7d4] mb-3 block">
-                    {testimonials[activeReview].brand}
-                  </span>
-
-                  <p className="text-xl sm:text-2xl lg:text-3xl font-normal text-white/90 leading-relaxed mb-8">
-                    "{testimonials[activeReview].quote}"
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-xl font-black text-white font-['Outfit']">
-                    {testimonials[activeReview].author}
-                  </h4>
-                  <p className="text-sm text-neutral-400 font-medium mt-1">
-                    {testimonials[activeReview].role}
-                  </p>
-                </div>
-              </div>
-
-              <div className="lg:col-span-4 flex justify-center">
-                <div className={`w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br ${testimonials[activeReview].avatarBg} flex items-center justify-center text-white text-5xl sm:text-7xl font-black font-['Outfit'] shadow-[0_10px_30px_rgba(18,183,212,0.3)] border-4 border-[#222222]`}>
-                  {testimonials[activeReview].initial}
-                </div>
-              </div>
-
-            </motion.div>
-          </AnimatePresence>
-
+          <TestimonialsSection items={testimonials} />
         </div>
       </section>
 
 
       {/* ─────────────────────────────────────────────────────────────────
-          SECTION 8: CTA FORM (LET’S CONNECT TO CREATE MAGIC!)
+          SECTION 8: INTERACTIVE CTA (CONNECT WITH US → CONTACT PAGE)
       ───────────────────────────────────────────────────────────────── */}
-      <section id="CTA" className="bg-[#000000] text-white py-12 lg:py-16 relative overflow-hidden">
+      <section id="CTA" className="bg-[#000000] text-white py-16 sm:py-24 relative overflow-hidden">
 
         {/* Ambient Blur Color Effect (GPU-Accelerated) */}
-        <div className="ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-r from-[#12b7d4]/14 via-[#38bdf8]/10 to-transparent rounded-full blur-[60px] pointer-events-none" />
+        <div className="ambient-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[340px] bg-gradient-to-r from-[#12b7d4]/20 via-[#38bdf8]/12 to-transparent rounded-full blur-[70px] pointer-events-none" />
 
         <div className="rush-container relative z-10">
+          <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
+            <RevenueMotive variant="dark" className="mb-5" />
 
-          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 font-['Outfit']">
+              Let’s Build Something <span className="text-[#12b7d4]">Great</span>
+            </h2>
 
-            <div className="text-center mb-12">
-              <RevenueMotive variant="dark" className="mb-4" />
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3 font-['Outfit']">
-                Let’s Build Something <span className="text-[#12b7d4]">Great</span>
-              </h2>
-              <p className="font-['Manrope'] font-medium text-base sm:text-lg md:text-xl text-[#12b7d4]">
-                Tell us about your brand and let’s make big things happen.
-              </p>
-            </div>
+            <p className="font-['Manrope'] font-medium text-base sm:text-lg text-neutral-300 max-w-xl mb-9 leading-relaxed">
+              Ready to turn attention into measurable revenue? Tell us about your brand and let’s make big things happen.
+            </p>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-
-              {/* Row 1: Name & Business Name */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  required
-                  placeholder="Name: (Who are we talking to?)"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-[#111111] border border-[#2b2b2b] rounded-xl px-5 py-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#12b7d4] transition-colors"
-                />
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Business Name"
-                  value={formData.businessName}
-                  onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                  className="w-full bg-[#111111] border border-[#2b2b2b] rounded-xl px-5 py-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#12b7d4] transition-colors"
-                />
-              </div>
-
-              {/* Row 2: Phone & Email */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input
-                  type="tel"
-                  required
-                  placeholder="Phone: (Let's talk business)"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full bg-[#111111] border border-[#2b2b2b] rounded-xl px-5 py-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#12b7d4] transition-colors"
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Email: (How do we reach you?)"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-[#111111] border border-[#2b2b2b] rounded-xl px-5 py-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#12b7d4] transition-colors"
-                />
-              </div>
-
-              {/* Row 3: Challenge */}
-              <input
-                type="text"
-                placeholder="Write one line about your business challenge..."
-                value={formData.challenge}
-                onChange={(e) => setFormData({ ...formData, challenge: e.target.value })}
-                className="w-full bg-[#111111] border border-[#2b2b2b] rounded-xl px-5 py-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#12b7d4] transition-colors"
-              />
-
-              {/* Services Checkboxes (The Rush Republic Style) */}
-              <div>
-                <label className="block text-xs font-semibold tracking-wide text-[#aaaaaa] font-['Outfit'] mb-3">
-                  Select Services Needed:
-                </label>
-                <div className="flex flex-wrap gap-2.5">
-                  {[
-                    "Branding",
-                    "SEO",
-                    "Social Media",
-                    "Website",
-                    "Performance Marketing",
-                    "Content",
-                    "CRM & SaaS",
-                    "Design",
-                  ].map((srv) => {
-                    const checked = formData.services.includes(srv);
-                    return (
-                      <button
-                        key={srv}
-                        type="button"
-                        onClick={() => toggleService(srv)}
-                        className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${checked
-                          ? "bg-[#12b7d4] text-white border-[#12b7d4]"
-                          : "bg-[#111111] text-neutral-300 border-[#333333] hover:border-[#12b7d4]"
-                          }`}
-                      >
-                        {checked ? "✓ " : "+ "}
-                        {srv}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <div className="pt-4">
-                <button
-                  type="submit"
-                  disabled={formStatus === "submitting"}
-                  className="btn-rush-cyan w-full py-4 text-sm font-semibold font-['Outfit'] cursor-pointer shadow-lg"
-                >
-                  {formStatus === "submitting" ? "Sending..." : "Let's Dominate →"}
-                </button>
-              </div>
-
-              {/* Feedback messages */}
-              <AnimatePresence>
-                {formStatus === "success" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="p-5 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-sm font-semibold text-center"
-                  >
-                    ✓ High velocity received! Our strategy lead will reach out to you within 24 hours.
-                  </motion.div>
-                )}
-                {formStatus === "error" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="p-5 rounded-2xl bg-red-950/60 border border-red-500/50 text-red-300 text-sm font-semibold text-center"
-                  >
-                    Oops! Something went wrong. Please WhatsApp or call us directly at +91 9345254648.
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-            </form>
-
+            {/* Aesthetic Interactive Connect With Us Button */}
+            <motion.a
+              href={getUrlForPage("contact")}
+              onClick={(e) => handleSpaClick(e, "contact", setPage)}
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="group relative inline-flex items-center gap-3.5 rounded-full bg-[#12b7d4] px-8 sm:px-10 py-4 text-sm sm:text-base font-semibold font-['Outfit'] text-white shadow-[0_12px_35px_rgba(18,183,212,0.4)] hover:bg-white hover:text-[#0a0a0a] hover:shadow-[0_16px_45px_rgba(255,255,255,0.22)] transition-all duration-300 cursor-pointer"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white group-hover:bg-[#12b7d4] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white group-hover:bg-[#12b7d4]" />
+              </span>
+              <span>Connect With Us</span>
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/20 group-hover:bg-[#12b7d4] group-hover:text-white transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </motion.a>
           </div>
-
         </div>
       </section>
 
